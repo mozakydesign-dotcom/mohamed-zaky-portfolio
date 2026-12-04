@@ -1,4 +1,4 @@
-/* Home page: splash, hero, work tiles, index, collections, project wall. */
+/* Home page: welcome, hero, selected work, all-work list with hover preview. */
 const imgs = PROJECTS.map(p => p.cover);
 const projectHref = slug => `project.html?p=${encodeURIComponent(slug)}`;
 const N = PROJECTS.length;
@@ -75,61 +75,35 @@ const aboutBig = $('#aboutBig');
 aboutBig.innerHTML = aboutBig.textContent.split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
 const aboutWords = $$('.w', aboutBig);
 
-/* =============== WORK =============== */
-$('#tiles').innerHTML = PROJECTS.map((p, i) => `
+/* =============== SELECTED WORK: the first FEATURED projects =============== */
+const featured = PROJECTS.slice(0, FEATURED);
+$('#workCount').textContent = `${pad(featured.length)} projects`;
+$('#tiles').innerHTML = featured.map((p, i) => `
   <a class="tile t${i % 4}" href="${projectHref(p.slug)}" data-cursor="View">
     <div class="tile-media"><img src="${p.cover}" alt="${p.name} — ${p.category}" loading="lazy"></div>
     <div class="tile-cap"><b>${p.name}</b><span>${p.category}</span><span>${p.year}</span></div>
   </a>`).join('');
 
-/* =============== INDEX =============== */
+/* =============== ALL WORK: a list; hovering a row shows its image =============== */
 $('#indexList').innerHTML = PROJECTS.map((p, i) => `
-  <li><a href="${projectHref(p.slug)}" data-cursor="Open">
-    <span class="ix-thumb"><img src="${p.cover}" alt="" loading="lazy"></span>
+  <li><a href="${projectHref(p.slug)}" data-img="${p.cover}" data-cursor="Open">
+    <span class="ix-num">${pad(i + 1)}</span>
     <span class="ix-name">${p.name}</span>
     <span class="ix-cat">${p.category}</span>
     <span class="ix-year">${p.year}</span>
   </a></li>`).join('');
-
-/* =============== COLLECTIONS: images drop in on hover =============== */
-const colList = $('#colList'), colDrop = $('#colDrop');
-colList.innerHTML = COLLECTIONS.map((c, i) => `
-  <li><a href="${/^https?:/.test(c.link) ? c.link : projectHref(c.link)}" data-i="${i}" data-cursor="Open">
-    <span class="col-num">${pad(i + 1)}</span><span class="col-name">${c.name}</span><span class="col-note">${c.note}</span><span class="col-count">(${pad(c.images.length)})</span>
-  </a></li>`).join('');
-let dropTimers = [];
-function dropImages(c, anchor) {
-  dropTimers.forEach(clearTimeout); dropTimers = [];
-  colDrop.innerHTML = '';
-  const r = anchor.getBoundingClientRect();
-  const host = colDrop.parentElement.getBoundingClientRect();
-  c.images.forEach((src, k) => {
-    const el = document.createElement('img');
-    el.src = src; el.alt = '';
-    el.className = 'drop';
-    el.style.left = (r.left - host.left + r.width * 0.55 + k * 70) + 'px';
-    el.style.top = (r.top - host.top - 60) + 'px';
-    el.style.setProperty('--rot', ((k - 1) * 9 + (Math.random() * 6 - 3)).toFixed(1) + 'deg');
-    colDrop.appendChild(el);
-    dropTimers.push(setTimeout(() => el.classList.add('in'), 30 + k * 90));
-  });
-}
+const ixPrev = $('#ixPreview'), ixImg = $('img', ixPrev);
+let px = innerWidth / 2, py = innerHeight / 2, ptx = px, pty = py;
+addEventListener('pointermove', e => { ptx = e.clientX; pty = e.clientY; });
+(function prevTick() {
+  px += (ptx - px) * 0.14; py += (pty - py) * 0.14;
+  ixPrev.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) rotate(${(ptx - px) * 0.03}deg)`;
+  requestAnimationFrame(prevTick);
+})();
 if (finePointer) {
-  $$('a', colList).forEach(a => a.addEventListener('mouseenter', () => dropImages(COLLECTIONS[+a.dataset.i], a)));
-  colList.addEventListener('mouseleave', () => { $$('.drop', colDrop).forEach(d => d.classList.remove('in')); });
+  $$('a', $('#indexList')).forEach(a => a.addEventListener('mouseenter', () => { ixImg.src = a.dataset.img; ixPrev.classList.add('on'); }));
+  $('#indexList').addEventListener('mouseleave', () => ixPrev.classList.toggle('on', false));
 }
-
-/* =============== PROJECT WALL =============== */
-const wallRows = $$('.wall-row').map((row, ri) => {
-  const track = $('.wall-track', row);
-  const order = PROJECTS.map((p, i) => PROJECTS[(i + ri * 2) % N]);
-  const html = order.map(p => `<a class="wall-item" href="${projectHref(p.slug)}" data-cursor="${p.name}"><img src="${p.cover}" alt="${p.name}" loading="lazy"></a>`).join('');
-  track.innerHTML = html.repeat(4);
-  const state = { row, track, dir: +row.dataset.dir, x: 0, hover: false };
-  row.addEventListener('mouseenter', () => { state.hover = true; });
-  row.addEventListener('mouseleave', () => { state.hover = false; });
-  return state;
-});
 
 /* =============== MAIN LOOP: scroll-linked motion =============== */
 let lastScroll = 0, vel = 0;
@@ -145,27 +119,15 @@ function loop() {
   const lit = Math.round(prog * aboutWords.length);
   aboutWords.forEach((w, i) => w.classList.toggle('on', i < lit));
 
-  if (!reduced) {
-    // project wall rows
-    wallRows.forEach(w => {
-      const quarter = w.track.scrollWidth / 4;
-      const speed = w.hover ? 0.25 : 0.9 + Math.abs(vel) * 0.4;
-      w.x += w.dir * speed;
-      if (w.x <= -quarter) w.x += quarter;
-      if (w.x > 0) w.x -= quarter;
-      w.track.style.transform = `translate3d(${w.x}px,0,0)`;
-    });
-  }
   requestAnimationFrame(loop);
 }
-wallRows.forEach(w => { if (w.dir > 0) w.x = -w.track.scrollWidth / 4; });
 requestAnimationFrame(loop);
 
 /* =============== Open a project with the image-expand transition =============== */
 document.addEventListener('click', e => {
-  const a = e.target.closest('a.tile, .index-list a, a.wall-item');
+  const a = e.target.closest('a.tile, .index-list a');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey || reduced) return;
-  const img = $('img', a);
+  const img = $('img', a) || (a.dataset.img && ixImg.src ? ixImg : null);
   if (!img) return;
   e.preventDefault();
   expandTo(a.href, img);
