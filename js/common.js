@@ -38,6 +38,20 @@ function headerTick() {
 }
 if (header) headerTick();
 
+/* ---------- Mobile menu ---------- */
+const menuBtn = $('.menu-btn');
+if (menuBtn) {
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+    if (lenis) open ? lenis.stop() : lenis.start();
+  };
+  menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+}
+
 /* ---------- Cursor: a ring that grows with a label on links ---------- */
 if (finePointer && !reduced) {
   const cursor = document.createElement('div');
