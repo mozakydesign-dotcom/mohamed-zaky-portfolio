@@ -382,3 +382,9 @@ html.lenis, html.lenis body { height: auto; }
   .reveal, .wl { opacity: 1 !important; transform: none !important; translate: none !important; }
   .ln > span, .sp-in { transform: none !important; }
 }
+
+/* dark case study (e.g. Ghazl) */
+.case.case-dark { --fg: var(--paper); --muted: #a8988c; --line: rgba(239,236,229,.14); color: var(--paper); }
+.case.case-dark .cs-img { background: transparent; }
+.case.case-dark .cs-cta { background: rgba(239,236,229,.06); }
+.case.case-dark .pill-lg:hover { background: var(--paper); color: var(--ink); }

@@ -18,6 +18,60 @@
    ========================================================= */
 window.PROJECTS = [
   {
+    slug: 'ghazl',
+    name: 'Ghazl',
+    tagline: 'An equestrian leather house — elegance unbound.',
+    category: 'Brand Identity',
+    year: 2026,
+    accent: '#523429',
+    dark: '#221512',            // page background for this case study
+    cover: 'assets/work/ghazl/11.webp',
+    info: {
+      Scope: 'Logo (Arabic + Latin wordmark, winged gazelle mark), visual identity, packaging, social media',
+      Role: 'Brand designer',
+      Industry: 'Equestrian leather goods',
+      Year: '2026',
+    },
+    blocks: [
+      { type: 'text', label: 'The brand', text: [
+        'GHAZL (غَزْل) is a leather goods brand for equestrians and their horses: riding boots, gloves, bridles and the gear around them.',
+        'The identity presents these pieces as refined everyday objects, not just sports equipment.',
+      ] },
+      { type: 'image', src: 'assets/work/ghazl/00-logo.webp' },
+      { type: 'text', label: 'Concept', text: [
+        'The name carries two meanings: “ghazl” is the Arabic word for spinning and stitching thread, and “gazelle” gives the winged gazelle mark.',
+        'Thread and motion come together in one symbol, with the tagline Elegance Unbound. The mark appears embossed in leather and sealed in wax, so the identity feels crafted, not printed.',
+      ] },
+      { type: 'image', src: 'assets/work/ghazl/06.webp' },
+      { type: 'image', src: 'assets/work/ghazl/14.webp' },
+      { type: 'quote', text: 'Built on a different kind of bond.' },
+      { type: 'image', src: 'assets/work/ghazl/08.webp' },
+      { type: 'image', src: 'assets/work/ghazl/09.webp' },
+      { type: 'palette', label: 'Colour', colors: [
+        { hex: '#221512', name: 'Espresso', pct: 40 },
+        { hex: '#523429', name: 'Chocolate', pct: 25 },
+        { hex: '#24362B', name: 'Forest', pct: 20 },
+        { hex: '#C8AF8A', name: 'Sand', pct: 15 },
+      ] },
+      { type: 'text', label: 'Mood & tone', text: [
+        'Warm, quiet and confident. Deep espresso and chocolate browns, forest green and sand, with brass touches.',
+        'Imagery follows a classic lifestyle direction — club interiors, leather objects, first light — instead of stable scenes.',
+      ] },
+      { type: 'image', src: 'assets/work/ghazl/13.webp' },
+      { type: 'image', src: 'assets/work/ghazl/04.webp' },
+      { type: 'image', src: 'assets/work/ghazl/03.webp' },
+      { type: 'image', src: 'assets/work/ghazl/10.webp' },
+      { type: 'text', label: 'Audience', text: [
+        'Riders and equestrian-minded buyers who value craftsmanship and heritage, and who want their gear to look as good off the horse as on it.',
+      ] },
+      { type: 'image', src: 'assets/work/ghazl/12.webp' },
+      { type: 'image', src: 'assets/work/ghazl/01.webp' },
+      { type: 'image', src: 'assets/work/ghazl/02.webp' },
+      { type: 'image', src: 'assets/work/ghazl/05.webp' },
+    ],
+    credits: [{ role: 'Brand identity, packaging, art direction', name: 'Mohamed Zaky' }],
+  },
+  {
     slug: 'sakin',
     name: 'Sakin',
     tagline: 'A calm, considered identity for a specialty coffee ritual.',

@@ -152,3 +152,11 @@ function rollify(el) {
   el.appendChild(wrap);
 }
 if (finePointer && !reduced) $$('.nav a, .pill-lg').forEach(rollify);
+
+/* Safety net: reveal anything already on screen (e.g. after jumping with a link) */
+setInterval(() => {
+  $$('.reveal:not(.in), [data-lines]:not(.in)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+  });
+}, 400);

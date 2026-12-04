@@ -7,6 +7,10 @@ const next = PROJECTS[(index + 1) % PROJECTS.length];
 
 document.title = `${p.name} — Case study — Mohamed Zaky`;
 document.documentElement.style.setProperty('--accent', p.accent);
+if (p.dark) { // dark case study page in the project's own colour
+  document.body.classList.remove('light'); document.body.classList.add('dark', 'case-dark');
+  document.body.style.setProperty('--bg', p.dark); document.body.style.background = p.dark;
+}
 
 const img = (src, alt, cls = '') => `<figure class="cs-img ${cls} reveal"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></figure>`;
 
