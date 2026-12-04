@@ -112,3 +112,43 @@ function startClock() {
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 }
 startClock();
+
+/* ---------- Page transition: an image grows to full screen, then we navigate ---------- */
+function expandTo(href, imgEl) {
+  const r = imgEl.parentElement.getBoundingClientRect();
+  const o = document.createElement('div');
+  o.className = 'pt';
+  o.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  const im = document.createElement('img');
+  im.src = imgEl.currentSrc || imgEl.src; im.alt = '';
+  o.appendChild(im);
+  document.body.appendChild(o);
+  store.set('mzExpand', '1');
+  const anim = o.animate(
+    [{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '6px' },
+     { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', borderRadius: '0px' }],
+    { duration: 850, easing: 'cubic-bezier(.77,0,.18,1)', fill: 'forwards' });
+  anim.onfinish = () => { location.href = href; };
+}
+/* coming back with the browser's Back button: drop a stale overlay */
+addEventListener('pageshow', e => { if (e.persisted) $$('.pt').forEach(o => o.parentNode.removeChild(o)); });
+
+/* ---------- Letter roll on nav links ---------- */
+function rollify(el) {
+  if (el.dataset.rolled) return;
+  const text = el.textContent;
+  el.dataset.rolled = '1';
+  el.setAttribute('aria-label', text.trim());
+  const wrap = document.createElement('span');
+  wrap.className = 'roll';
+  wrap.setAttribute('aria-hidden', 'true');
+  [...text].forEach((ch, i) => {
+    const s = document.createElement('span');
+    s.style.transitionDelay = (i * 18) + 'ms';
+    s.textContent = ch === ' ' ? ' ' : ch;
+    wrap.appendChild(s);
+  });
+  el.textContent = '';
+  el.appendChild(wrap);
+}
+if (finePointer && !reduced) $$('.nav a, .pill-lg').forEach(rollify);

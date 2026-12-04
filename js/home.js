@@ -1,33 +1,67 @@
-/* Home page: intro, hero scroll effect, stacked case-study cards. */
+/* Home page: intro, hero scroll effect, horizontal work gallery. */
 
-/* ---------- Work: stacked cards ---------- */
-const stack = $('#stack');
-stack.innerHTML = PROJECTS.map((p, i) => `
-  <a class="card" href="project.html?p=${p.slug}" style="--i:${i};--accent:${p.accent}" data-cursor="View case">
-    <div class="card-media"><img src="${p.cover}" alt="${p.name} — ${p.category}" loading="${i < 2 ? 'eager' : 'lazy'}"></div>
-    <div class="card-info">
-      <span class="card-idx">${pad(i + 1)} / ${pad(PROJECTS.length)}</span>
-      <h3>${p.name}</h3>
-      <p>${p.tagline}</p>
-      <div class="card-meta"><span>${p.category}</span><span>${p.year}</span><span class="card-cta">View case study →</span></div>
+/* ---------- Work: horizontal gallery (pinned on desktop) ---------- */
+const hs = $('#hs'), track = $('#hsTrack');
+track.innerHTML = PROJECTS.map((p, i) => `
+  <a class="panel" href="project.html?p=${encodeURIComponent(p.slug)}" data-cursor="View case" style="--accent:${p.accent}">
+    <div class="panel-media">
+      <img src="${p.cover}" alt="${p.name} — ${p.category}" loading="${i < 2 ? 'eager' : 'lazy'}">
+      <span class="panel-name">${p.name}</span>
     </div>
-  </a>`).join('');
+    <div class="panel-meta">
+      <span>${pad(i + 1)}</span><span>${p.category}</span><span>${p.year}</span><span class="panel-cta">View case study →</span>
+    </div>
+  </a>`).join('') + `
+  <a class="panel panel-end" href="https://www.behance.net/mohamedzaky1" target="_blank" rel="noopener" data-cursor="Behance">
+    <span class="panel-end-text">More work<br>on <em>Behance</em> ↗</span>
+  </a>`;
+$('#hsTotal').textContent = pad(PROJECTS.length);
 
-/* Cards scale down slightly as the next one covers them */
-const cards = $$('.card', stack);
-function stackTick() {
-  cards.forEach((c, i) => {
-    const next = cards[i + 1];
-    if (!next) return;
-    const top = c.getBoundingClientRect().top;
-    const nTop = next.getBoundingClientRect().top;
-    const h = c.offsetHeight;
-    const t = Math.min(1, Math.max(0, 1 - (nTop - top) / h));
-    c.style.setProperty('--cover', t.toFixed(3));
-  });
-  requestAnimationFrame(stackTick);
+const panels = $$('.panel', track);
+const desktopPin = matchMedia('(min-width: 901px)');
+let hsMax = 0;
+function sizeHs() {
+  if (!desktopPin.matches || reduced) { hs.style.height = ''; track.style.transform = ''; return; }
+  hsMax = Math.max(0, track.scrollWidth - innerWidth);
+  hs.style.height = (hsMax + innerHeight) + 'px';
 }
-if (!reduced) stackTick();
+addEventListener('resize', sizeHs);
+desktopPin.addEventListener('change', sizeHs);
+addEventListener('load', sizeHs);
+sizeHs();
+
+let hsX = 0, hsPrev = 0;
+const bar = $('#hsBar'), count = $('#hsCount');
+function hsTick() {
+  if (desktopPin.matches && !reduced && hsMax > 0) {
+    const r = hs.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, -r.top / (hs.offsetHeight - innerHeight)));
+    hsX += (t * hsMax - hsX) * 0.12;
+    const vel = Math.max(-1, Math.min(1, (hsX - hsPrev) / 60));
+    hsPrev = hsX;
+    track.style.transform = `translate3d(${-hsX}px,0,0)`;
+    track.style.setProperty('--skew', (vel * -3).toFixed(2) + 'deg');
+    bar.style.transform = `scaleX(${t})`;
+    const center = hsX + innerWidth / 2;
+    let active = 0;
+    panels.forEach((pn, i) => {
+      const mid = pn.offsetLeft + pn.offsetWidth / 2;
+      const d = (mid - center) / innerWidth;           // -1..1 across the screen
+      pn.style.setProperty('--px', Math.max(-7, Math.min(7, d * -7)).toFixed(2) + '%');
+      if (i < PROJECTS.length && mid - pn.offsetWidth / 2 < center) active = i;
+    });
+    count.textContent = pad(active + 1);
+  }
+  requestAnimationFrame(hsTick);
+}
+hsTick();
+
+/* Card → case study: the image grows to fill the screen, then the page opens */
+panels.slice(0, PROJECTS.length).forEach(pn => pn.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || reduced) return;
+  e.preventDefault();
+  expandTo(pn.href, $('img', pn));
+}));
 
 /* ---------- Hero: letters drift apart on scroll ---------- */
 const wordmark = $('.wordmark');

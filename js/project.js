@@ -66,6 +66,29 @@ $('#caseStudy').innerHTML = `
   </a>`;
 
 $$('[data-lines]', $('#caseStudy')).forEach(splitLines);
+if (finePointer && !reduced) $$('.pill-lg', $('#caseStudy')).forEach(rollify);
+
+/* Arriving from a project card: a full-screen copy of the cover shrinks into place */
+if (store.get('mzExpand') && !reduced) {
+  store.set('mzExpand', '');
+  const target = $('.cs-cover');
+  const o = document.createElement('div');
+  o.className = 'pt';
+  o.style.cssText = `left:0;top:0;width:${innerWidth}px;height:${innerHeight}px;border-radius:0`;
+  const im = document.createElement('img');
+  im.src = p.cover; im.alt = '';
+  o.appendChild(im);
+  document.body.appendChild(o);
+  target.style.opacity = '0';
+  requestAnimationFrame(() => {
+    const r = target.getBoundingClientRect();
+    const anim = o.animate(
+      [{ left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', borderRadius: '0px' },
+       { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '6px' }],
+      { duration: 1000, delay: 150, easing: 'cubic-bezier(.77,0,.18,1)', fill: 'forwards' });
+    anim.onfinish = () => { target.style.opacity = ''; o.parentNode.removeChild(o); };
+  });
+}
 
 /* Cover parallax */
 const coverImg = $('.cs-cover img');
