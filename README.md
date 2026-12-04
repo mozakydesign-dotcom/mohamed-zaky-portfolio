@@ -10,3 +10,5 @@ Static site (HTML / CSS / JS), no build step.
 - `assets/` — images
 
 Deployed on Vercel from the `main` branch.
+
+- `js/z3d.js` — the glass Z (three.js, vendored in `js/vendor/`)

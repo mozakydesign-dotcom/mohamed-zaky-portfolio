@@ -71,6 +71,17 @@
       </h2>
     </section>
 
+    <!-- SIGNATURE: the glass Z (three.js) -->
+    <section class="signature" id="signature" aria-label="The Z mark in glass">
+      <div class="sig-canvas" id="zCanvas" aria-hidden="true"></div>
+      <span class="sig-fallback" aria-hidden="true">Z</span>
+      <div class="sig-copy">
+        <p class="eyebrow">(✳) — The mark</p>
+        <p class="sig-line">One letter.<br>A whole <em>system.</em></p>
+        <p class="sig-hint muted">Move your cursor</p>
+      </div>
+    </section>
+
     <!-- WORK: horizontal gallery -->
     <section id="work" class="work">
       <div class="section-head">
@@ -239,5 +250,7 @@
   <script src="js/common.js"></script>
   <script src="js/home.js"></script>
   <script src="js/contact.js"></script>
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+  <script type="module" src="js/z3d.js"></script>
 </body>
 </html>
