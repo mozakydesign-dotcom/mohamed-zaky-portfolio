@@ -113,3 +113,24 @@ window.PROJECTS = [
     ],
   },
 ];
+
+/* =========================================================
+   SPLASH HEADLINES — the lines on the first screen.
+   [img] is replaced by a small project image.
+   ========================================================= */
+window.SPLASH_LINES = [
+  ['I build brands [img]', 'that people [img]', 'remember [img] & trust'],
+  ['Every identity [img]', 'starts with [img] a', 'reason [img] to exist'],
+  ['Strategy first [img]', 'then [img] form,', 'then [img] feeling'],
+];
+
+/* =========================================================
+   COLLECTIONS — hover a line on the home page and its images drop in.
+   link: a case study slug, or any URL.
+   ========================================================= */
+window.COLLECTIONS = [
+  { name: 'Logofolio ’26', note: 'Logos & marks', link: 'logofolio-26', images: ['assets/work/logofolio.jpg', 'assets/work/sakin.jpg', 'assets/work/melh.jpg'] },
+  { name: 'Packaging', note: 'Bags, cups & boxes', link: 'sakin', images: ['assets/work/sakin.jpg', 'assets/work/melh.jpg', 'assets/work/cozy-cup.jpg'] },
+  { name: 'Campaigns', note: 'Posters & outdoor', link: 'cozy-cup', images: ['assets/work/cozy-cup.jpg', 'assets/work/eman-hijab.jpg', 'assets/work/melh.jpg'] },
+  { name: 'Lettering', note: 'Custom type', link: 'eman-hijab', images: ['assets/work/eman-hijab.jpg', 'assets/work/logofolio.jpg', 'assets/work/sakin.jpg'] },
+];

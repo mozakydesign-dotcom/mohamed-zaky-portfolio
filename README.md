@@ -11,4 +11,5 @@ Static site (HTML / CSS / JS), no build step.
 
 Deployed on Vercel from the `main` branch.
 
-- `js/z3d.js` — the glass Z (three.js, vendored in `js/vendor/`)
+- `js/glass.js` — the glass asterisk (three.js, vendored in `js/vendor/`)
+- Splash headlines and Collections are at the bottom of `js/projects.js`
