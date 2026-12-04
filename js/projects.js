@@ -115,16 +115,6 @@ window.PROJECTS = [
 ];
 
 /* =========================================================
-   SPLASH HEADLINES — the lines on the first screen.
-   [img] is replaced by a small project image.
-   ========================================================= */
-window.SPLASH_LINES = [
-  ['I build brands [img]', 'that people [img]', 'remember [img] & trust'],
-  ['Every identity [img]', 'starts with [img] a', 'reason [img] to exist'],
-  ['Strategy first [img]', 'then [img] form,', 'then [img] feeling'],
-];
-
-/* =========================================================
    COLLECTIONS — hover a line on the home page and its images drop in.
    link: a case study slug, or any URL.
    ========================================================= */

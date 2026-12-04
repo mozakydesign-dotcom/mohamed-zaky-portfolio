@@ -6,89 +6,69 @@ $('#spCount').textContent = pad(N);
 $('#workCount').textContent = `${pad(N)} projects`;
 $('#indexCount').textContent = pad(N);
 
-/* =============== SPLASH =============== */
-const splash = $('#splash');
-const stage = $('#spStage');
-let lineSet = 0, imgCursor = 0, splashTimer = 0, splashBusy = false;
+/* =============== WELCOME (first visit) ===============
+   The hero itself is the welcome screen: project images float around the
+   ZAKY wordmark and follow the mouse. "Enter" sends them away and the page opens. */
+const floaters = $('#floaters');
+const ROLES = ['Brand identity designer', 'Strategy, identity & art direction', 'Based in Egypt — working worldwide'];
+const SPOTS = [ // left %, top %, width vw, depth
+  [7, 20, 12, 1.2], [79, 15, 11, 0.8], [17, 64, 10, 0.9], [69, 62, 13, 1.3], [44, 10, 8, 0.6], [89, 46, 8, 1.0], [2, 44, 7, 0.7],
+];
+floaters.innerHTML = SPOTS.map((s, i) => `<span class="fl" style="left:${s[0]}%;top:${s[1]}%;--w:${s[2]}vw;--i:${i}" data-d="${s[3]}"><img src="${imgs[i % imgs.length]}" alt=""></span>`).join('');
+const fls = $$('.fl', floaters);
 
-function renderLines(set) {
-  const lines = SPLASH_LINES[set];
-  stage.innerHTML = lines.map(line => {
-    const parts = line.split(/(\[img\])/).filter(Boolean).flatMap(part => {
-      if (part === '[img]') {
-        const src = imgs[imgCursor++ % imgs.length];
-        return [`<span class="sp-pill" data-depth="${(0.6 + Math.random() * 0.8).toFixed(2)}"><img src="${src}" alt=""></span>`];
-      }
-      return part.trim().split(/\s+/).map(w => `<span class="sp-w">${w}</span>`);
-    });
-    return `<div class="sp-line">${parts.map((p, i) => `<span class="sp-mask"><span class="sp-in" style="transition-delay:${i * 45}ms">${p}</span></span>`).join(' ')}</div>`;
-  }).join('');
-  requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('show')));
-}
-function nextLines(dir = 1) {
-  if (splashBusy) return;
-  splashBusy = true;
-  stage.classList.remove('show');
-  stage.classList.add('hide');
-  setTimeout(() => {
-    stage.classList.remove('hide');
-    lineSet = (lineSet + dir + SPLASH_LINES.length) % SPLASH_LINES.length;
-    renderLines(lineSet);
-    setTimeout(() => { splashBusy = false; }, 700);
-  }, 520);
-}
-function startSplashCycle() { clearInterval(splashTimer); splashTimer = setInterval(() => nextLines(1), 3600); }
-
-/* the pills follow the mouse at different depths */
-let spx = 0, spy = 0, sptx = 0, spty = 0;
-splash.addEventListener('pointermove', e => { sptx = e.clientX / innerWidth - 0.5; spty = e.clientY / innerHeight - 0.5; });
-function splashTick() {
-  if (splash.classList.contains('gone')) return;
-  spx += (sptx - spx) * 0.08; spy += (spty - spy) * 0.08;
-  $$('.sp-pill', stage).forEach(pl => {
-    const d = +pl.dataset.depth;
-    pl.style.transform = `translate(${spx * 40 * d}px, ${spy * 26 * d}px) rotate(${spx * 6 * d}deg)`;
+let fx = 0, fy = 0, ftx = 0, fty = 0, welcomeOn = false, roleTimer = 0, shuffleTimer = 0;
+addEventListener('pointermove', e => { ftx = e.clientX / innerWidth - 0.5; fty = e.clientY / innerHeight - 0.5; });
+function floatTick(t) {
+  if (!welcomeOn) return;
+  fx += (ftx - fx) * 0.07; fy += (fty - fy) * 0.07;
+  fls.forEach((f, i) => {
+    const d = +f.dataset.d;
+    const bob = Math.sin(t / 900 + i) * 6;
+    f.style.transform = `translate(${fx * -60 * d}px, ${fy * -40 * d + bob}px) rotate(${(i % 2 ? 1 : -1) * 3 + fx * 6 * d}deg)`;
   });
-  $$('.sp-w', stage).forEach((w, i) => { w.style.transform = `translate(${spx * -8 * ((i % 3) + 1) * 0.5}px, ${spy * -5}px)`; });
-  requestAnimationFrame(splashTick);
+  requestAnimationFrame(floatTick);
 }
-/* wheel / swipe on the splash changes the line */
-let wheelLock = 0;
-splash.addEventListener('wheel', e => {
-  e.preventDefault();
-  const now = Date.now();
-  if (now - wheelLock < 900 || Math.abs(e.deltaY) < 8) return;
-  wheelLock = now; nextLines(e.deltaY > 0 ? 1 : -1); startSplashCycle();
-}, { passive: false });
-let touchY = null;
-splash.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
-splash.addEventListener('touchend', e => {
-  if (touchY === null) return;
-  const dy = touchY - e.changedTouches[0].clientY; touchY = null;
-  if (Math.abs(dy) > 40) { nextLines(dy > 0 ? 1 : -1); startSplashCycle(); }
-});
-
-function openSplash() {
-  splash.classList.remove('out', 'gone');
+const welcomeLine = $('#welcomeLine');
+function cycleRole() {
+  let i = 0, k = 0;
+  clearInterval(roleTimer);
+  roleTimer = setInterval(() => {
+    i = (i + 1) % ROLES.length;
+    welcomeLine.classList.add('swap');
+    setTimeout(() => { welcomeLine.textContent = ROLES[i]; welcomeLine.classList.toggle('swap', false); }, 350);
+  }, 2600);
+  clearInterval(shuffleTimer);
+  shuffleTimer = setInterval(() => { // images quietly swap
+    const f = fls[k++ % fls.length]; const im = $('img', f);
+    f.classList.add('flip');
+    setTimeout(() => { im.src = imgs[(imgs.indexOf(im.getAttribute('src')) + 1) % imgs.length]; f.classList.toggle('flip', false); }, 300);
+  }, 1400);
+}
+function openWelcome() {
+  welcomeOn = true;
+  scrollTo(0, 0); lenis && lenis.scrollTo(0, { immediate: true });
+  document.body.classList.add('welcome-on');
+  document.body.classList.toggle('entered', false);
   document.documentElement.classList.add('intro-lock');
   lenis && lenis.stop();
-  document.body.classList.remove('ready');
-  lineSet = 0; renderLines(0); startSplashCycle(); splashTick();
+  cycleRole();
+  requestAnimationFrame(floatTick);
 }
 function enterSite() {
-  clearInterval(splashTimer);
-  splash.classList.add('out');
-  document.documentElement.classList.remove('intro-lock');
-  lenis && (lenis.start(), lenis.scrollTo(0, { immediate: true }));
-  setTimeout(() => document.body.classList.add('ready'), 350);
-  setTimeout(() => splash.classList.add('gone'), 1300);
+  if (!welcomeOn) return;
+  clearInterval(roleTimer); clearInterval(shuffleTimer);
+  document.body.classList.add('entered');
+  document.documentElement.classList.toggle('intro-lock', false);
+  lenis && lenis.start();
+  setTimeout(() => { document.body.classList.toggle('welcome-on', false); welcomeOn = false; }, 1200);
   store.set('mzEntered', '1');
 }
 $('#enterBtn').addEventListener('click', enterSite);
-addEventListener('keydown', e => { if (e.key === 'Enter' && !splash.classList.contains('gone') && document.activeElement === document.body) enterSite(); });
-$('#replayIntro').addEventListener('click', openSplash);
-if (store.get('mzEntered') || reduced || location.hash) { splash.classList.add('gone'); document.body.classList.add('ready'); }
-else openSplash();
+addEventListener('keydown', e => { if (welcomeOn && e.key === 'Enter') enterSite(); });
+$('#replayIntro').addEventListener('click', openWelcome);
+document.body.classList.add('ready');
+if (!(store.get('mzEntered') || reduced || location.hash)) openWelcome();
 
 /* =============== HERO STRIP =============== */
 $('#heroStrip').innerHTML = PROJECTS.slice(0, 4).map(p => `
@@ -102,8 +82,6 @@ aboutBig.innerHTML = aboutBig.textContent.split(/\s+/).map(w => `<span class="w"
 const aboutWords = $$('.w', aboutBig);
 
 /* =============== WORK =============== */
-const mq = $('#workMarquee');
-mq.innerHTML = Array(6).fill('<span>Selected work</span><i>✳</i>').join('');
 $('#tiles').innerHTML = PROJECTS.map((p, i) => `
   <a class="tile t${i % 4}" href="${projectHref(p.slug)}" data-cursor="View">
     <div class="tile-media"><img src="${p.cover}" alt="${p.name} — ${p.category}" loading="lazy"></div>
@@ -160,7 +138,7 @@ const wallRows = $$('.wall-row').map((row, ri) => {
 });
 
 /* =============== MAIN LOOP: scroll-linked motion =============== */
-let lastScroll = 0, vel = 0, mqX = 0;
+let lastScroll = 0, vel = 0;
 function loop() {
   const y = scrollY_();
   const dy = y - lastScroll; lastScroll = y;
@@ -177,11 +155,6 @@ function loop() {
   aboutWords.forEach((w, i) => w.classList.toggle('on', i < lit));
 
   if (!reduced) {
-    // work marquee: always moving, faster with scroll
-    const half = mq.scrollWidth / 2;
-    mqX -= 1.2 + Math.abs(vel) * 0.8;
-    if (mqX <= -half) mqX += half;
-    mq.style.transform = `translate3d(${mqX}px,0,0)`;
     // project wall rows
     wallRows.forEach(w => {
       const quarter = w.track.scrollWidth / 4;

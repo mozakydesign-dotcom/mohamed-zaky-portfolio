@@ -17,30 +17,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&family=Archivo:wdth,wght@100..125,300..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="home">
-
-  <!-- ============ SPLASH (first screen, once per visit) ============ -->
-  <div class="splash light" id="splash">
-    <div class="sp-top">
-      <div class="sp-id"><b>ZAKY</b><span>Mohamed Zaky<br>Brand identity designer</span></div>
-      <div class="sp-meta"><span>Based in Egypt</span><span>Working worldwide</span></div>
-    </div>
-
-    <div class="sp-stage" id="spStage" aria-live="polite"></div>
-    <p class="sp-sub">From strategy to visuals, I shape brand identities<br>that connect, inspire and last.</p>
-
-    <div class="sp-bottom">
-      <span>Brand identity // Egypt</span>
-      <button class="enter" id="enterBtn" type="button" data-cursor="Enter">
-        <svg class="spinner" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><rect x="18" y="2" width="4" height="36" rx="2"/><rect x="18" y="2" width="4" height="36" rx="2" transform="rotate(45 20 20)"/><rect x="18" y="2" width="4" height="36" rx="2" transform="rotate(90 20 20)"/><rect x="18" y="2" width="4" height="36" rx="2" transform="rotate(135 20 20)"/></g></svg>
-        <span>Enter</span>
-      </button>
-      <span><b id="spCount">05</b> case studies // 5+ years</span>
-    </div>
-  </div>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Mohamed Zaky — home">ZAKY</a>
@@ -64,12 +44,22 @@
         <span>Egypt — Worldwide</span>
         <span id="localTime">—</span>
       </div>
+      <!-- splash layer: shown on first visit, the hero itself becomes the welcome screen -->
+      <div class="floaters" id="floaters" aria-hidden="true"></div>
+      <div class="welcome" id="welcome">
+        <p class="welcome-line" id="welcomeLine">Brand identity designer</p>
+        <button class="enter" id="enterBtn" type="button" data-cursor="Enter">
+          <svg class="spinner" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><rect x="18" y="2" width="4" height="36" rx="2"/><rect x="18" y="2" width="4" height="36" rx="2" transform="rotate(45 20 20)"/><rect x="18" y="2" width="4" height="36" rx="2" transform="rotate(90 20 20)"/><rect x="18" y="2" width="4" height="36" rx="2" transform="rotate(135 20 20)"/></g></svg>
+          <span>Enter</span>
+        </button>
+        <p class="welcome-meta"><span id="spCount">05</span> case studies — 5+ years — Egypt</p>
+      </div>
       <h1 class="wordmark" aria-label="Zaky">
         <span class="wl">Z</span><span class="wl">A</span><span class="wl">K</span><span class="wm-tag" aria-hidden="true"><b>Mohamed Zaky</b><span>Brand Designer</span></span><span class="wl">Y</span>
       </h1>
       <div class="hero-strip" id="heroStrip"></div>
       <div class="hero-foot">
-        <h2 class="heavy" data-lines>Brand identities<br>built to be remembered</h2>
+        <h2 class="h2" data-lines>Brand identities<br>built to be <em>remembered.</em></h2>
         <p>Strategy, identity and art direction for brands across Egypt, the Gulf and beyond.</p>
         <a class="round" href="#about" data-cursor="Scroll">↓</a>
       </div>
@@ -90,7 +80,6 @@
         <div class="reveal"><b><span data-count="5">0</span>+</b><span>Years in design</span></div>
         <div class="reveal"><b><span data-count="5" id="statProjects">0</span></b><span>Case studies</span></div>
         <div class="reveal"><b><span data-count="4">0</span></b><span>Countries</span></div>
-        <div class="reveal"><b>∞</b><span>Coffee</span></div>
       </div>
     </section>
 
@@ -98,9 +87,9 @@
     <section class="signature dark" id="signature">
       <div class="sig-bar"><span>Strategy / Identity / Craft</span><span>Meaning before form</span></div>
       <div class="sig-line">
-        <span class="sig-word">Strategy</span>
+        <span class="sig-word">Meaning</span>
         <span class="sig-obj" id="glassHost" aria-hidden="true"></span>
-        <span class="sig-word"><em>Craft</em></span>
+        <span class="sig-word"><em>before form</em></span>
       </div>
       <div class="sig-bar"><span>(02) Approach</span><span>One system — every touchpoint</span></div>
     </section>
@@ -108,6 +97,7 @@
     <!-- ============ SERVICES ============ -->
     <section id="services" class="services dark">
       <div class="sec-bar"><span>(03) Services</span><span>What I do</span></div>
+      <div class="sec-head"><h2 class="h1" data-lines>What I <em>do</em></h2></div>
       <ul class="svc">
         <li class="reveal"><span>01</span><h3>Brand identity</h3><p>Logo, type, colour and a complete visual system that makes your business recognisable and ready to grow.</p></li>
         <li class="reveal"><span>02</span><h3>Logotypes &amp; marks</h3><p>Distinctive wordmarks and symbols, drawn with care and built to work at every size.</p></li>
@@ -118,15 +108,15 @@
 
     <!-- ============ SELECTED WORK ============ -->
     <section id="work" class="work light">
-      <div class="marquee" aria-hidden="true"><div class="mq-track" id="workMarquee"></div></div>
       <div class="sec-bar"><span>(04) Selected work</span><span id="workCount">05 projects</span></div>
+      <div class="sec-head"><h2 class="h1" data-lines>Selected <em>work</em></h2><p class="muted">Each project is a full case study — the brief, the idea and the system behind it.</p></div>
       <div class="tiles" id="tiles"></div>
     </section>
 
     <!-- ============ INDEX ============ -->
     <section id="index" class="index dark">
       <div class="index-head">
-        <h2 class="heavy-xl" data-lines>All<br>work</h2>
+        <h2 class="h1" data-lines>All <em>work</em></h2>
         <p class="muted"><span id="indexCount">05</span> projects — hover to preview, click to open.</p>
       </div>
       <ul class="index-list" id="indexList"></ul>
@@ -135,6 +125,7 @@
     <!-- ============ COLLECTIONS ============ -->
     <section id="collections" class="collections light">
       <div class="sec-bar"><span>(05) Collections</span><span>Hover a line</span></div>
+      <div class="sec-head"><h2 class="h1" data-lines>Collections</h2><p class="muted">Smaller sets of work, grouped by craft.</p></div>
       <ul class="col-list" id="colList"></ul>
       <div class="col-drop" id="colDrop" aria-hidden="true"></div>
     </section>
@@ -150,8 +141,9 @@
 
   <!-- ============ CONTACT ============ -->
   <footer id="contact" class="contact light">
-    <h2 class="talk heavy-xl" data-lines>Let’s talk.</h2>
-    <p class="talk-sub">Have a project in mind? Tell me about your brand, what you’re building,<br>and where you want to take it.</p>
+    <div class="sec-bar"><span>(06) Contact</span><span>Within 48 hours</span></div>
+    <h2 class="talk h1" data-lines>Let’s build something<br><em>worth remembering.</em></h2>
+    <p class="talk-sub muted">Tell me about your brand, what you’re building, and where you want to take it.</p>
 
     <div class="brief">
       <form class="brief-form" id="briefForm" novalidate>
@@ -209,7 +201,7 @@
       </aside>
     </div>
 
-    <p class="giant-name" aria-hidden="true">Mohamed Zaky</p>
+    <p class="foot-mark" aria-hidden="true">ZAKY</p>
     <div class="footer-bar"><span>© <span id="year">2026</span> Mohamed Zaky</span><a href="#top">Back to top ↑</a><button class="replay" id="replayIntro" type="button">Replay intro</button></div>
   </footer>
 
