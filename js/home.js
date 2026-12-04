@@ -70,12 +70,6 @@ $('#replayIntro').addEventListener('click', openWelcome);
 document.body.classList.add('ready');
 if (!(store.get('mzEntered') || reduced || location.hash)) openWelcome();
 
-/* =============== HERO STRIP =============== */
-$('#heroStrip').innerHTML = PROJECTS.slice(0, 4).map(p => `
-  <a class="hs-item" href="${projectHref(p.slug)}" data-cursor="View">
-    <img src="${p.cover}" alt="${p.name}" loading="eager"><span>${p.name}</span>
-  </a>`).join('');
-
 /* =============== ABOUT: words light up while scrolling =============== */
 const aboutBig = $('#aboutBig');
 aboutBig.innerHTML = aboutBig.textContent.split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
@@ -144,9 +138,6 @@ function loop() {
   const dy = y - lastScroll; lastScroll = y;
   vel += (dy - vel) * 0.1;
 
-  // hero wordmark spreads a little as you leave it
-  const t = Math.min(1, y / innerHeight);
-  $('.wordmark').style.setProperty('--spread', t.toFixed(3));
 
   // about words light up
   const r = aboutBig.getBoundingClientRect();
@@ -172,7 +163,7 @@ requestAnimationFrame(loop);
 
 /* =============== Open a project with the image-expand transition =============== */
 document.addEventListener('click', e => {
-  const a = e.target.closest('a.tile, a.hs-item, .index-list a, a.wall-item');
+  const a = e.target.closest('a.tile, .index-list a, a.wall-item');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey || reduced) return;
   const img = $('img', a);
   if (!img) return;
