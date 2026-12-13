@@ -18,13 +18,16 @@ const CONTACT = {
   const say = (msg, kind) => { status.textContent = msg; status.className = 'form-status ' + (kind || ''); };
 
   form.addEventListener('input', e => {
-    e.target.closest('.field')?.classList.remove('invalid');
+    const f = e.target.closest('.field');
+    if (f) { f.classList.remove('invalid'); e.target.removeAttribute('aria-invalid'); }
     if (status.classList.contains('err')) say('');
   });
 
+  let pending = false;
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (form.botcheck.checked) return;
+    if (pending) return;                       // never send twice
+    if (form.botcheck.checked) return;          // honeypot: silently drop bots
 
     // validate required fields
     let firstBad = null;
@@ -32,6 +35,7 @@ const CONTACT = {
       const el = form[n];
       const ok = el.value.trim() && (n !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
       el.closest('.field').classList.toggle('invalid', !ok);
+      if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
       if (!ok && !firstBad) firstBad = el;
     });
     if (firstBad) { say('Please fill in your name, a valid email and a few words about the project.', 'err'); firstBad.focus(); return; }
@@ -58,7 +62,7 @@ const CONTACT = {
       return;
     }
 
-    button.disabled = true; say('Sending…');
+    pending = true; button.disabled = true; button.setAttribute('aria-busy', 'true'); say('Sending…');
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -67,11 +71,15 @@ const CONTACT = {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === false) throw new Error(json.message || 'Failed');
-      const first = String(payload.name).split(' ')[0];
-      form.innerHTML = `<div class="brief-done"><h3>Thank you, ${first.replace(/[<>&"']/g, '')}.</h3><p>Your brief is in. I’ll reply within 48 hours.</p></div>`;
+      const first = String(payload.name).split(' ')[0].replace(/[<>&"']/g, '');
+      const done = document.createElement('div');
+      done.className = 'brief-done'; done.setAttribute('role', 'status'); done.setAttribute('aria-live', 'polite'); done.tabIndex = -1;
+      form.replaceWith(done);
+      // filling the live region after it is in the page makes screen readers announce it
+      requestAnimationFrame(() => { done.innerHTML = `<h3>Thank you, ${first}.</h3><p>Your brief is in. I’ll reply within 48 hours.</p>`; done.focus({ preventScroll: true }); });
     } catch (err) {
-      button.disabled = false;
-      say('Something went wrong sending the brief. Please try again, or message me on Instagram.', 'err');
+      pending = false; button.disabled = false; button.removeAttribute('aria-busy');
+      say('Something went wrong sending the brief. Please try again, or email mozakydesign@gmail.com.', 'err');
     }
   });
 })();

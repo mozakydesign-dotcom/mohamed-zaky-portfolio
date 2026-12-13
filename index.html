@@ -34,6 +34,7 @@
       <a href="#work">Work</a>
       <a href="#index">All work</a>
       <a class="pill" href="#contact">Let’s talk</a>
+      <span class="nav-direct"><a href="mailto:mozakydesign@gmail.com">Email</a><a href="https://wa.me/201113688187?text=Hi%20Mohamed%2C%20I%27d%20like%20to%20talk%20about%20a%20brand%20project." target="_blank" rel="noopener">WhatsApp</a></span>
     </nav>
   </header>
 
@@ -141,15 +142,15 @@
     <p class="talk-sub muted">Tell me about your brand, what you’re building, and where you want to take it.</p>
 
     <div class="brief">
-      <form class="brief-form" id="briefForm" novalidate>
+      <form class="brief-form" id="briefForm" novalidate aria-label="Project brief">
         <div class="brief-head"><span>Start a project</span><span class="muted">2 minutes</span></div>
         <div class="field-row">
-          <label class="field"><span>Your name *</span><input name="name" type="text" autocomplete="name" placeholder="Full name" required></label>
-          <label class="field"><span>Email *</span><input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+          <label class="field"><span>Your name *</span><input aria-required="true" aria-describedby="formStatus" name="name" type="text" autocomplete="name" placeholder="Full name" required></label>
+          <label class="field"><span>Email *</span><input aria-required="true" aria-describedby="formStatus" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
         </div>
         <div class="field-row">
           <label class="field"><span>Company / brand</span><input name="company" type="text" autocomplete="organization" placeholder="What is it called?"></label>
-          <label class="field"><span>WhatsApp (optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+20 …"></label>
+          <label class="field"><span>WhatsApp (optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+966 …"></label>
         </div>
         <fieldset class="chips">
           <legend>What do you need?</legend>
@@ -162,7 +163,7 @@
         </fieldset>
         <fieldset class="chips">
           <legend>Budget (USD)</legend>
-          <label><input type="radio" name="budget" value="Under $1k"><span>Under $1k</span></label>
+          <p class="chips-note">Projects usually start from $1,000.</p>
           <label><input type="radio" name="budget" value="$1k – $3k"><span>$1k – $3k</span></label>
           <label><input type="radio" name="budget" value="$3k – $6k"><span>$3k – $6k</span></label>
           <label><input type="radio" name="budget" value="$6k+"><span>$6k+</span></label>
@@ -175,16 +176,21 @@
           <label><input type="radio" name="timeline" value="1–3 months"><span>1–3 months</span></label>
           <label><input type="radio" name="timeline" value="Flexible"><span>Flexible</span></label>
         </fieldset>
-        <label class="field"><span>Tell me about the project *</span><textarea name="message" rows="3" placeholder="What are you building, and what’s the challenge?" required></textarea></label>
+        <label class="field"><span>Tell me about the project *</span><textarea aria-required="true" aria-describedby="formStatus" name="message" rows="3" placeholder="What are you building, and what’s the challenge?" required></textarea></label>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="brief-actions">
           <button class="send" type="submit" data-cursor="Send"><span>Send brief</span> <i>→</i></button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </div>
+        <p class="prefer-email">Prefer email? <a href="mailto:mozakydesign@gmail.com">mozakydesign@gmail.com</a></p>
       </form>
       <aside class="brief-side">
         <div><span class="label">Response</span><span>Within 48 hours</span></div>
         <div><span class="label">Availability</span><span><i class="dot"></i> Open for new work</span></div>
+        <div><span class="label">Direct</span>
+          <a href="mailto:mozakydesign@gmail.com">mozakydesign@gmail.com</a>
+          <a href="https://wa.me/201113688187?text=Hi%20Mohamed%2C%20I%27d%20like%20to%20talk%20about%20a%20brand%20project." target="_blank" rel="noopener">WhatsApp ↗</a>
+        </div>
         <div><span class="label">Social</span>
           <a href="https://www.instagram.com/mozakydesign/" target="_blank" rel="noopener">Instagram ↗</a>
           <a href="https://www.linkedin.com/in/mozakydesign/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -197,7 +203,7 @@
     </div>
 
     <p class="foot-mark" aria-hidden="true">ZAKY</p>
-    <div class="footer-bar"><span>© <span id="year">2026</span> Mohamed Zaky</span><a href="#top">Back to top ↑</a><button class="replay" id="replayIntro" type="button">Replay intro</button></div>
+    <div class="footer-bar"><span>© <span id="year">2026</span> Mohamed Zaky</span><span class="footer-direct"><a href="mailto:mozakydesign@gmail.com">Email</a><a href="https://wa.me/201113688187?text=Hi%20Mohamed%2C%20I%27d%20like%20to%20talk%20about%20a%20brand%20project." target="_blank" rel="noopener">WhatsApp</a></span><a href="#top">Back to top ↑</a><button class="replay" id="replayIntro" type="button">Replay intro</button></div>
   </footer>
 
   <script src="js/lenis.min.js"></script>
