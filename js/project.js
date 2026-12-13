@@ -6,6 +6,8 @@ const p = PROJECTS[index];
 const next = PROJECTS[(index + 1) % PROJECTS.length];
 
 document.title = `${p.name} — Case study — Mohamed Zaky`;
+document.querySelector('meta[name="description"]')?.setAttribute('content', `${p.name}: ${p.tagline} A brand identity case study by Mohamed Zaky.`);
+{ const l = document.createElement('link'); l.rel = 'canonical'; l.href = `https://mohamed-zaky-portfolio.vercel.app/project.html?p=${encodeURIComponent(p.slug)}`; document.head.appendChild(l); }
 document.documentElement.style.setProperty('--accent', p.accent);
 if (p.dark) { // dark case study page in the project's own colour
   document.body.classList.remove('light'); document.body.classList.add('dark', 'case-dark');

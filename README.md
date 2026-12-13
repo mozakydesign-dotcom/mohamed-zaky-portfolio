@@ -13,3 +13,8 @@ Deployed on Vercel from the `main` branch.
 
 - `js/glass.js` — the glass asterisk (three.js, vendored in `js/vendor/`)
 - Splash headlines and Collections are at the bottom of `js/projects.js`
+
+## Before / after publishing
+- Contact form: paste the Web3Forms key in `js/contact.js`
+- New domain: replace `mohamed-zaky-portfolio.vercel.app` in `index.html`, `js/project.js`, `robots.txt`, `sitemap.xml` (run a find & replace)
+- After adding projects, add their links to `sitemap.xml`
