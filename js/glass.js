@@ -40,14 +40,15 @@ function glassMaterial(side, strength) {
         vec3 n = normalize(vN); vec3 v = normalize(vV);
         if (dot(n, v) < 0.0) n = -n;
         float f = 1.0 - clamp(dot(n, v), 0.0, 1.0);
-        // edge light, with a faint prism split at the very rim
-        vec3 rim = vec3(pow(f, 2.6), pow(f, 2.9), pow(f, 2.3));
+        // neutral grey glass: a soft edge light and a faint smoky body
+        float rim = pow(f, 2.4) * 0.75;
         vec3 r = reflect(-v, n);
-        // two tall softboxes left and right, and a soft top light
-        float s = box(r, vec3(0.75, 0.25, 0.6), 0.86, 0.98) * 0.9
-                + box(r, vec3(-0.8, 0.1, 0.55), 0.9, 0.985) * 0.55
-                + box(r, vec3(0.0, 1.0, 0.25), 0.8, 0.99) * 0.35;
-        vec3 col = rim * 0.95 + vec3(s) + vec3(0.015);
+        // one tall softbox on the right, a weaker one on the left, a soft top light
+        float s = box(r, vec3(0.75, 0.2, 0.6), 0.9, 0.99) * 0.55
+                + box(r, vec3(-0.8, 0.1, 0.55), 0.93, 0.99) * 0.3
+                + box(r, vec3(0.0, 1.0, 0.3), 0.85, 0.99) * 0.2;
+        float body = 0.07 + 0.08 * f;
+        vec3 col = vec3(0.82, 0.82, 0.8) * (rim + s + body);
         gl_FragColor = vec4(col * uStrength, 1.0);
       }`,
   });
@@ -61,7 +62,7 @@ function init() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
-  camera.position.set(0, 0.3, 9);
+  camera.position.set(0, 0.05, 7.6);
 
   // back faces first (dimmer: the far wall seen through the glass), then front faces
   const pivot = new THREE.Group();
@@ -79,45 +80,48 @@ function init() {
   new ResizeObserver(resize).observe(host);
   resize();
 
-  /* ---------- interaction ---------- */
-  const BASE = reducedMotion ? 0 : 0.5;          // idle spin (radians per second)
-  let spin = BASE, hoverBoost = 0, angle = 0;
-  let lookX = 0, lookY = 0, aimX = 0, aimY = 0;   // where the queen leans (follows the mouse)
-  let dragging = false, lastX = 0, lastY = 0, lastT = 0, dragTilt = 0, tiltVel = 0;
+  /* ---------- interaction ----------
+     Everything moves toward a target and is eased every frame, so the
+     queen never jumps, whatever the mouse or the frame rate does. */
+  const BASE = reducedMotion ? 0 : 0.45;          // idle spin (radians per second)
+  let spin = BASE, hover = 0, hoverT = 0;
+  let angleT = 0, angle = 0;                      // target and shown turn
+  let lookX = 0, lookY = 0, aimX = 0, aimY = 0;   // lean toward the mouse
+  let tilt = 0, tiltT = 0;
+  let dragging = false, lastX = 0, lastY = 0, lastT = 0, vel = 0;
 
-  // lean toward the pointer, measured from the queen itself
   addEventListener('pointermove', e => {
-    if (dragging) return;
     const b = host.getBoundingClientRect();
     const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
     aimX = Math.max(-1, Math.min(1, (e.clientX - cx) / (innerWidth * 0.5)));
     aimY = Math.max(-1, Math.min(1, (e.clientY - cy) / (innerHeight * 0.5)));
   }, { passive: true });
 
-  host.addEventListener('pointerenter', () => { hoverBoost = 1; });
-  host.addEventListener('pointerleave', () => { hoverBoost = 0; });
+  host.addEventListener('pointerenter', () => { hoverT = 1; });
+  host.addEventListener('pointerleave', () => { hoverT = 0; });
 
   host.addEventListener('pointerdown', e => {
-    dragging = true; lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+    dragging = true; vel = 0; lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
     host.setPointerCapture(e.pointerId);
     host.classList.add('grabbing');
   });
   host.addEventListener('pointermove', e => {
     if (!dragging) return;
     const now = performance.now();
-    const dt = Math.max(8, now - lastT) / 1000;
-    const dx = e.clientX - lastX, dy = e.clientY - lastY;
-    const k = 6 / host.clientWidth;               // a full-width drag is about one turn
-    angle += dx * k;
-    spin = spin * 0.4 + (dx * k / dt) * 0.6;      // remember the flick speed
-    dragTilt = Math.max(-0.6, Math.min(0.6, dragTilt + dy * k * 0.5));
+    const dt = Math.max(1, now - lastT) / 1000;
+    const k = 5 / Math.max(240, host.clientWidth * 2.5);   // drag distance → turn
+    const dA = (e.clientX - lastX) * k;
+    angleT += dA;
+    vel += (dA / dt - vel) * 0.3;                           // smoothed flick speed
+    tiltT = Math.max(-0.45, Math.min(0.45, tiltT + (e.clientY - lastY) * k * 0.6));
     lastX = e.clientX; lastY = e.clientY; lastT = now;
   });
   const release = e => {
     if (!dragging) return;
     dragging = false; host.classList.remove('grabbing');
     if (host.hasPointerCapture?.(e.pointerId)) host.releasePointerCapture(e.pointerId);
-    spin = Math.max(-25, Math.min(25, spin));
+    // a stale move (held still before letting go) means no flick
+    spin = performance.now() - lastT > 80 ? BASE : Math.max(-12, Math.min(12, vel));
   };
   host.addEventListener('pointerup', release);
   host.addEventListener('pointercancel', release);
@@ -129,25 +133,26 @@ function init() {
     if (visible) { cancelAnimationFrame(raf); last = performance.now(); loop(); }
   }).observe(host);
 
+  const damp = (dt, rate) => 1 - Math.exp(-dt * rate);   // frame-rate independent easing
+
   function loop(now = performance.now()) {
     if (!visible) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    const ease = 1 - Math.exp(-dt * 9);            // fast but smooth follow, same feel at any frame rate
 
+    hover += (hoverT - hover) * damp(dt, 3);
     if (!dragging) {
-      // a flick keeps spinning, then slows back to the idle spin (faster while hovered)
-      const rest = BASE * (1 + hoverBoost * 3);
-      spin += (rest - spin) * (1 - Math.exp(-dt * 1.6));
-      angle += spin * dt;
-      // the drag tilt springs back upright
-      tiltVel += (-dragTilt * 40 - tiltVel * 9) * dt;
-      dragTilt += tiltVel * dt;
+      // a flick keeps spinning, then glides back to the idle spin
+      const rest = BASE * (1 + hover * 1.5);
+      spin += (rest - spin) * damp(dt, 1.2);
+      angleT += spin * dt;
+      tiltT += (0 - tiltT) * damp(dt, 3);                 // springs back upright
     }
-    lookX += (aimX - lookX) * ease;
-    lookY += (aimY - lookY) * ease;
+    angle += (angleT - angle) * damp(dt, dragging ? 14 : 20);
+    tilt += (tiltT - tilt) * damp(dt, 8);
+    lookX += (aimX - lookX) * damp(dt, 5);
+    lookY += (aimY - lookY) * damp(dt, 5);
 
-    pivot.rotation.set(0.08 + lookY * 0.35 + dragTilt, angle + lookX * 0.9, -lookX * 0.12);
-    pivot.position.set(lookX * 0.18, -lookY * 0.12, 0);
+    pivot.rotation.set(0.06 + lookY * 0.2 + tilt, angle + lookX * 0.45, -lookX * 0.06);
     renderer.render(scene, camera);
     raf = requestAnimationFrame(loop);
   }

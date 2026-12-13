@@ -527,3 +527,17 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 /* Glass queen: grab to spin */
 .sig-obj { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .sig-obj.grabbing { cursor: grabbing; }
+
+/* Signature, tightened: the section hugs the line, the queen box hugs the queen */
+.signature { min-height: 0; padding-top: 72px; padding-bottom: 72px; gap: clamp(48px, 7vw, 110px); justify-content: center; }
+.sig-line { gap: clamp(14px, 2vw, 36px); }
+.sig-obj { width: clamp(84px, 9.5vw, 180px); aspect-ratio: 1 / 2; }
+@media (max-width: 760px) {
+  .signature { padding-top: 56px; padding-bottom: 56px; gap: 32px; }
+  .sig-obj { width: 30vw; margin: 8px 0; }
+}
+
+/* Ending: the form stays light, only the ZAKY close is dark (full bleed) */
+.foot-end { margin: clamp(60px, 9vw, 130px) calc(-1 * var(--gutter)) -24px; padding: clamp(40px, 6vw, 90px) var(--gutter) 24px; }
+.foot-end .footer-bar { border-top-color: var(--line); }
+.foot-end .foot-mark { margin-top: 0; }
