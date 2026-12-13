@@ -199,7 +199,7 @@ window.PROJECTS = [
     category: 'Logo Design',
     year: 2026,
     accent: '#111111',
-    cover: 'assets/work/logofolio/00-cover.webp',
+    cover: 'assets/work/logofolio/00-title.webp',
     theme: {
       fonts: 'Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400',
       display: '"Bodoni Moda", serif', body: '"Inter Tight", sans-serif',
