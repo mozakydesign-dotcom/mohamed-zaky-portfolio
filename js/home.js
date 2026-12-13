@@ -1,6 +1,6 @@
 /* Home page: welcome, hero, selected work, all-work list with hover preview. */
 const imgs = PROJECTS.map(p => p.thumb || p.cover);
-const projectHref = slug => `project.html?p=${encodeURIComponent(slug)}`;
+const projectHref = workHref;
 const N = PROJECTS.length;
 $('#indexCount').textContent = `${pad(N)} projects`;
 
@@ -12,8 +12,8 @@ const ROLES = ['Brand identity designer', 'Strategy, identity & art direction', 
 const SPOTS = [ // left %, top %, width vw, depth
   [7, 20, 12, 1.2], [79, 15, 11, 0.8], [17, 64, 10, 0.9], [69, 62, 13, 1.3], [44, 10, 8, 0.6], [89, 46, 8, 1.0], [2, 44, 7, 0.7],
 ];
-const floatImgs = PROJECTS.filter(p => !p.noFloat).map(p => p.cover);   // logo collections stay out of the welcome screen
-floaters.innerHTML = SPOTS.map((s, i) => `<span class="fl" style="left:${s[0]}%;top:${s[1]}%;--w:${s[2]}vw;--i:${i}" data-d="${s[3]}"><img src="${floatImgs[i % floatImgs.length]}" alt=""></span>`).join('');
+const floatImgs = PROJECTS.filter(p => !p.noFloat).map(p => absUrl(p.cover).replace(/\.webp$/, '-800.webp'));   // logo collections stay out of the welcome screen
+floaters.innerHTML = SPOTS.map((s, i) => `<span class="fl" style="left:${s[0]}%;top:${s[1]}%;--w:${s[2]}vw;--i:${i}" data-d="${s[3]}"><img src="${floatImgs[i % floatImgs.length]}" alt="" decoding="async"></span>`).join('');
 const fls = $$('.fl', floaters);
 
 let fx = 0, fy = 0, ftx = 0, fty = 0, welcomeOn = false, roleTimer = 0, shuffleTimer = 0;
@@ -86,7 +86,7 @@ const featured = PROJECTS.slice(0, FEATURED);
 $('#workCount').textContent = `${pad(featured.length)} projects`;
 $('#tiles').innerHTML = featured.map((p, i) => `
   <a class="tile t${i % 4}" href="${projectHref(p.slug)}" data-cursor="View">
-    <div class="tile-media"><img src="${p.thumb || p.cover}" alt="${p.name} — ${p.category}" loading="lazy"></div>
+    <div class="tile-media">${pic(p.thumb || p.cover, `${p.name} — ${p.tagline}`, { sizes: '(max-width: 1000px) 100vw, 50vw' })}</div>
     <div class="tile-cap"><span class="tile-num">${pad(i + 1)}</span><b>${p.name}</b><span class="tile-meta">${p.category} — ${p.year}</span><p class="tile-line">${p.tagline}</p></div>
   </a>`).join('');
 

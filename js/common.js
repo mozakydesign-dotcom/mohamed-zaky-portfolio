@@ -165,3 +165,20 @@ setInterval(() => {
     if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
   });
 }, 400);
+
+/* ---------- Responsive images: srcset + width/height from the generated size manifest ---------- */
+const absUrl = s => (/^(https?:|\/|data:)/.test(s) ? s : '/' + s);
+function pic(src, alt, { sizes = '100vw', cls = '', eager = false, attrs = '' } = {}) {
+  const u = absUrl(src), m = (window.MEDIA || {})[u];
+  const small = m && m[0] > 900 ? u.replace(/\.webp$/, '-800.webp') : null;
+  const set = small ? ` srcset="${small} 800w, ${u} ${m[0]}w" sizes="${sizes}"` : '';
+  const dim = m ? ` width="${m[0]}" height="${m[1]}"` : '';
+  const load = eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
+  return `<img src="${u}"${set}${dim}${load}${cls ? ` class="${cls}"` : ''} alt="${String(alt ?? '').replace(/"/g, '&quot;')}"${attrs}>`;
+}
+const workHref = slug => `/work/${encodeURIComponent(slug)}/`;
+
+/* ---------- Image protection (deterrent): no right-click save, no drag-out, no long-press save ---------- */
+const PROTECT = 'img, video, picture, .cs-img, .tile-media, .fl, .ix-preview, .cs-cover, .cs-next-img';
+document.addEventListener('contextmenu', e => { if (e.target.closest(PROTECT)) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.closest(PROTECT)) e.preventDefault(); });

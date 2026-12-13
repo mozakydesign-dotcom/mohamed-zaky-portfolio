@@ -1,6 +1,6 @@
 /* =========================================================
    PROJECTS — the single place to edit your work.
-   Each project gets its own case study page: project.html?p=<slug>
+   Each project gets its own case study page: /work/<slug>/ (built by scripts/build.mjs)
    Put a project's images in assets/work/<slug>/
 
    Project fields
@@ -363,7 +363,7 @@ window.SITE = {
   stats: [
     { value: 6, suffix: '+', label: 'Years in design' },
     { value: 5, suffix: '+', label: 'Countries' },
-    { prefix: 'Top ', value: 10, label: 'LogoJulio 2026 — logo redesign challenge', href: 'project.html?p=logofolio-26' },
+    { prefix: 'Top ', value: 10, label: 'LogoJulio 2026 — logo redesign challenge', href: '/work/logofolio-26/' },
   ],
   // Clients & testimonials stay hidden until real content is added here.
   clients: [],        // e.g. { name: 'Brand', logo: 'assets/clients/brand.svg' }

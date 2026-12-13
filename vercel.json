@@ -35,5 +35,97 @@
         }
       ]
     }
+  ],
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "ghazl"
+        }
+      ],
+      "destination": "/work/ghazl/",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "sakin"
+        }
+      ],
+      "destination": "/work/sakin/",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "melh"
+        }
+      ],
+      "destination": "/work/melh/",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "cyclopean"
+        }
+      ],
+      "destination": "/work/cyclopean/",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "eman-hijab"
+        }
+      ],
+      "destination": "/work/eman-hijab/",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "cozy-cup"
+        }
+      ],
+      "destination": "/work/cozy-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "logofolio-26"
+        }
+      ],
+      "destination": "/work/logofolio-26/",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "destination": "/404.html",
+      "permanent": false
+    }
   ]
 }

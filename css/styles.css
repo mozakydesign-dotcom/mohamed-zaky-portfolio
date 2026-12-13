@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/assets/fonts/InterTight-var.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
 /* =========================================================
    Mohamed Zaky — portfolio
    Two section themes: .light (off-white) and .dark (black).
@@ -482,3 +487,12 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 640px) { .nav { padding-bottom: calc(48px + env(safe-area-inset-bottom)); } }
 /* grey body text on dark sections: comfortably above 4.5:1 (#9A968E on #0D0D0C ≈ 6.6:1) */
 .dark { --muted: #9A968E; }
+
+.cs-img img, .tile-media img { height: auto; }
+.tile-media img { height: 100%; }
+
+/* ============ Image protection (deterrent) ============ */
+img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* a transparent shield over case-study media, so "Save image as…" has nothing to grab */
+.cs-img, .cs-cover, .tile-media { position: relative; }
+.cs-img::after, .cs-cover::after, .tile-media::after { content: ""; position: absolute; inset: 0; z-index: 1; }

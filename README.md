@@ -16,5 +16,5 @@ Deployed on Vercel from the `main` branch.
 
 ## Before / after publishing
 - Contact form: paste the Web3Forms key in `js/contact.js`
-- New domain: replace `mohamed-zaky-portfolio.vercel.app` in `index.html`, `js/project.js`, `robots.txt`, `sitemap.xml` (run a find & replace)
-- After adding projects, add their links to `sitemap.xml`
+- New domain: replace `mohamed-zaky-portfolio.vercel.app` in `index.html`, `scripts/build.mjs`, `robots.txt` (then run the build)
+- After editing `js/projects.js` run `node scripts/build.mjs` (stats, counts, /work pages, sitemap, redirects)
