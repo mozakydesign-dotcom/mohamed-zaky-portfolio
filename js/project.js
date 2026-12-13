@@ -70,7 +70,7 @@ const creditsHTML = (p.credits || []).length ? `
 $('#caseStudy').innerHTML = `
   <header class="cs-hero">
     <div class="cs-topline"><a href="index.html#work">← All work</a><span>${pad(index + 1)} of ${pad(PROJECTS.length)}</span></div>
-    <h1 class="cs-title" data-lines>${esc(p.name)}</h1>
+    <h1 class="cs-title" data-lines style="--title-scale:${Math.min(1, 7 / Math.max(...p.name.split(' ').map(w => w.length)))}">${esc(p.name)}</h1>
     <p class="cs-tagline reveal">${esc(p.tagline)}</p>
     <dl class="cs-info reveal">${infoHTML}</dl>
   </header>
@@ -85,7 +85,7 @@ $('#caseStudy').innerHTML = `
   <a class="cs-next" href="project.html?p=${encodeURIComponent(next.slug)}" data-cursor="Next">
     <span class="eyebrow">Next project</span>
     <span class="cs-next-name">${esc(next.name)} <i>→</i></span>
-    <span class="cs-next-img"><img src="${esc(next.cover)}" alt="" loading="lazy"></span>
+    <span class="cs-next-img"><img src="${esc(next.thumb || next.cover)}" alt="" loading="lazy"></span>
   </a>`;
 
 $$('[data-lines]', $('#caseStudy')).forEach(splitLines);

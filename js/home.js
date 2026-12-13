@@ -1,5 +1,5 @@
 /* Home page: welcome, hero, selected work, all-work list with hover preview. */
-const imgs = PROJECTS.map(p => p.cover);
+const imgs = PROJECTS.map(p => p.thumb || p.cover);
 const projectHref = slug => `project.html?p=${encodeURIComponent(slug)}`;
 const N = PROJECTS.length;
 $('#spCount').textContent = pad(N);
@@ -81,13 +81,13 @@ const featured = PROJECTS.slice(0, FEATURED);
 $('#workCount').textContent = `${pad(featured.length)} projects`;
 $('#tiles').innerHTML = featured.map((p, i) => `
   <a class="tile t${i % 4}" href="${projectHref(p.slug)}" data-cursor="View">
-    <div class="tile-media"><img src="${p.cover}" alt="${p.name} — ${p.category}" loading="lazy"></div>
+    <div class="tile-media"><img src="${p.thumb || p.cover}" alt="${p.name} — ${p.category}" loading="lazy"></div>
     <div class="tile-cap"><b>${p.name}</b><span>${p.category}</span><span>${p.year}</span></div>
   </a>`).join('');
 
 /* =============== ALL WORK: a list; hovering a row shows its image =============== */
 $('#indexList').innerHTML = PROJECTS.map((p, i) => `
-  <li><a href="${projectHref(p.slug)}" data-img="${p.cover}" data-cursor="Open">
+  <li><a href="${projectHref(p.slug)}" data-img="${p.thumb || p.cover}" data-cursor="Open">
     <span class="ix-num">${pad(i + 1)}</span>
     <span class="ix-name">${p.name}</span>
     <span class="ix-cat">${p.category}</span>

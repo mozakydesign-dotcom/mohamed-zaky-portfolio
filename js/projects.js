@@ -197,6 +197,7 @@ window.PROJECTS = [
     accent: '#111111',
     cover: 'assets/work/logofolio/00-title.webp',
     coverNatural: true,         // show the cover at its own shape (no cropping)
+    thumb: 'assets/work/logofolio/00-thumb.webp',   // image used on the home page
     theme: {
       fonts: 'Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400',
       display: '"Bodoni Moda", serif', body: '"Inter Tight", sans-serif',
@@ -285,6 +286,65 @@ window.PROJECTS = [
         'Together, the aroma of coffee, the cozy decor, and the natural touch of the plants create a welcoming and inviting space where customers can relax and enjoy their coffee.',
       ] },
       { type: 'image', src: 'assets/work/cozy-cup/13-brick-sign.webp' },
+    ],
+    credits: [{ role: 'Brand identity', name: 'Mohamed Zaky' }],
+  },
+  {
+    slug: 'cyclopean',
+    name: 'Cyclopean',
+    tagline: 'Relax. Unwind. Dine. — a sushi brand with a modern edge.',
+    category: 'Brand Identity',
+    year: 2024,
+    accent: '#D0141E',
+    cover: 'assets/work/cyclopean/04-containers.webp',
+    theme: {
+      fonts: 'Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500',
+      display: '"Dela Gothic One", sans-serif', body: '"Zen Kaku Gothic New", sans-serif',
+      weight: 400, track: '0.01em', upper: true, bodySize: 0.95,
+      bg: '#0D0D0D', fg: '#F2EDEC', muted: '#8E8686', line: 'rgba(242,237,236,.14)', panel: '#D0141E', panelFg: '#FFFFFF',
+    },
+    info: {
+      Scope: 'Logo, logo animation, colour palette, typography, packaging, business cards, signage, social media',
+      Role: 'Brand designer',
+      Industry: 'Sushi restaurant',
+      Year: '2024',
+    },
+    blocks: [
+      { type: 'text', label: 'The brand', text: [
+        'A complete visual identity for a sushi brand, blending authentic Japanese essence with a modern and appealing touch.',
+        'The primary goal was to create a design that reflects quality and excellence while attracting a wide audience of sushi lovers.',
+      ] },
+      { type: 'video', src: 'assets/work/cyclopean/02-logo-anim.mp4', poster: 'assets/work/cyclopean/02-logo-anim-poster.webp' },
+      { type: 'text', label: 'Key elements', text: [
+        'Logo: a sleek and elegant design that combines traditional sushi symbols with a contemporary aesthetic.',
+        'Colour: a harmonious mix of red, black and wisp pink to convey sophistication and a classic feel. Typography: modern, readable fonts that enhance professionalism and clarity.',
+      ] },
+      { type: 'image', src: 'assets/work/cyclopean/03-check.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/04-containers.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/05-box.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/06-noodle-box.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/07-chopsticks.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/08-clear-box.webp' },
+      { type: 'video', src: 'assets/work/cyclopean/09-strip.mp4', poster: 'assets/work/cyclopean/09-strip-poster.webp' },
+      { type: 'palette', label: 'Colour', colors: [
+        { hex: '#D0141E', name: 'Cyclopean red', pct: 40 },
+        { hex: '#0D0D0D', name: 'Black', pct: 45 },
+        { hex: '#F4D9D6', name: 'Wisp pink', pct: 15 },
+      ] },
+      { type: 'image', src: 'assets/work/cyclopean/10-apron.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/11-bag.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/12-sign.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/13-window.webp' },
+      { type: 'text', label: 'The challenge', text: [
+        'The main challenge was merging traditional cultural elements with a modern design approach that resonates with the target audience and delivers a unique visual experience.',
+      ] },
+      { type: 'image', src: 'assets/work/cyclopean/14-posters.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/15-cards.webp' },
+      { type: 'image', src: 'assets/work/cyclopean/16-stationery.webp' },
+      { type: 'text', label: 'Outcome', text: [
+        'A cohesive and striking brand identity that balances simplicity and elegance, effectively communicating the brand’s message and making it stand out in a competitive market.',
+      ] },
+      { type: 'image', src: 'assets/work/cyclopean/17-sushi.webp' },
     ],
     credits: [{ role: 'Brand identity', name: 'Mohamed Zaky' }],
   },
