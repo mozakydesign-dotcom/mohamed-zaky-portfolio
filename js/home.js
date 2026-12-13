@@ -15,7 +15,8 @@ const ROLES = ['Brand identity designer', 'Strategy, identity & art direction', 
 const SPOTS = [ // left %, top %, width vw, depth
   [7, 20, 12, 1.2], [79, 15, 11, 0.8], [17, 64, 10, 0.9], [69, 62, 13, 1.3], [44, 10, 8, 0.6], [89, 46, 8, 1.0], [2, 44, 7, 0.7],
 ];
-floaters.innerHTML = SPOTS.map((s, i) => `<span class="fl" style="left:${s[0]}%;top:${s[1]}%;--w:${s[2]}vw;--i:${i}" data-d="${s[3]}"><img src="${imgs[i % imgs.length]}" alt=""></span>`).join('');
+const floatImgs = PROJECTS.filter(p => !p.noFloat).map(p => p.cover);   // logo collections stay out of the welcome screen
+floaters.innerHTML = SPOTS.map((s, i) => `<span class="fl" style="left:${s[0]}%;top:${s[1]}%;--w:${s[2]}vw;--i:${i}" data-d="${s[3]}"><img src="${floatImgs[i % floatImgs.length]}" alt=""></span>`).join('');
 const fls = $$('.fl', floaters);
 
 let fx = 0, fy = 0, ftx = 0, fty = 0, welcomeOn = false, roleTimer = 0, shuffleTimer = 0;
@@ -43,7 +44,7 @@ function cycleRole() {
   shuffleTimer = setInterval(() => { // images quietly swap
     const f = fls[k++ % fls.length]; const im = $('img', f);
     f.classList.add('flip');
-    setTimeout(() => { im.src = imgs[(imgs.indexOf(im.getAttribute('src')) + 1) % imgs.length]; f.classList.toggle('flip', false); }, 300);
+    setTimeout(() => { im.src = floatImgs[(floatImgs.indexOf(im.getAttribute('src')) + 1) % floatImgs.length]; f.classList.toggle('flip', false); }, 300);
   }, 1400);
 }
 function openWelcome() {

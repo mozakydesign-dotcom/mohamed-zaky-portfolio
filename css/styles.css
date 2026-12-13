@@ -407,3 +407,11 @@ html.lenis, html.lenis body { height: auto; }
 .cs-cover.natural img { height: auto; transform: none !important; }
 .cs-video.blend video { mix-blend-mode: multiply; }
 .cs-title { font-size: calc(clamp(64px, 13vw, 230px) * var(--title-scale, 1)); }
+
+/* welcome screen on phones: full height, bigger floating images, wordmark centred */
+@media (max-width: 640px) {
+  body.welcome-on .hero { min-height: 100svh; }
+  body.welcome-on .fl { width: calc(var(--w) * 2.3); }
+  body.welcome-on .welcome { bottom: 9vh; }
+  body.welcome-on .hero-meta { position: relative; z-index: 2; }
+}
