@@ -449,3 +449,14 @@ html.lenis, html.lenis body { height: auto; }
   .signature .sig-bar:last-child { display: none; }
   .stats { grid-template-columns: 1fr 1fr; }
 }
+
+.tile-type { grid-column: 2 / -1; justify-self: start; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; }
+.stats a { color: inherit; display: block; }
+.stats a:hover b { opacity: .75; }
+.clients[hidden] { display: none; }
+.clients { padding: 110px var(--gutter); }
+.client-logos { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 40px var(--gutter); align-items: center; margin-bottom: 70px; }
+.client-logos img { max-height: 46px; width: auto; margin: 0 auto; filter: grayscale(1) brightness(1.6); opacity: .8; }
+.testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px var(--gutter); }
+.testimonial blockquote { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.3; letter-spacing: -0.02em; }
+.testimonial figcaption { margin-top: 16px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }

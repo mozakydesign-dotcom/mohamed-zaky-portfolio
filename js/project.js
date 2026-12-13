@@ -39,9 +39,9 @@ const render = {
       <div class="cs-body">${[].concat(b.text || []).map(t => `<p class="reveal">${esc(t)}</p>`).join('')}</div>
     </section>`,
   quote: b => `<blockquote class="cs-quote" data-lines>${esc(b.text)}</blockquote>`,
-  image: b => `<div class="cs-block">${img(b.src, p.name, b.board ? 'board' : '')}${b.caption ? `<p class="cs-caption">${esc(b.caption)}</p>` : ''}</div>`,
-  video: b => `<div class="cs-block"><figure class="cs-img cs-video${b.blend ? ' blend' : ''} reveal"><video src="${esc(b.src)}" ${b.poster ? `poster="${esc(b.poster)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.name)} animation"></video></figure></div>`,
-  images: b => `<div class="cs-block cs-row-imgs" style="--n:${Math.min(4, (b.src || []).length)}">${(b.src || []).map(s => img(s, p.name, b.board ? 'board' : '')).join('')}</div>`,
+  image: b => `<div class="cs-block">${img(b.src, b.alt || p.name, b.board ? 'board' : '')}${b.caption ? `<p class="cs-caption">${esc(b.caption)}</p>` : ''}</div>`,
+  video: b => `<div class="cs-block"><figure class="cs-img cs-video${b.blend ? ' blend' : ''} reveal"><video src="${esc(b.src)}" ${b.poster ? `poster="${esc(b.poster)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-label="${esc(b.alt || p.name + ' animation')}"></video></figure></div>`,
+  images: b => `<div class="cs-block cs-row-imgs" style="--n:${Math.min(4, (b.src || []).length)}">${(b.src || []).map((s, k) => img(s, [].concat(b.alt || [])[k] || p.name, b.board ? 'board' : '')).join('')}</div>`,
   palette: b => `
     <section class="cs-text">
       <p class="cs-label">${esc(b.label || 'Colour')}</p>
@@ -60,7 +60,8 @@ const render = {
 };
 
 const blocksHTML = (p.blocks || []).map(b => (render[b.type] ? render[b.type](b) : '')).join('');
-const infoHTML = Object.entries(p.info || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+const facts = Object.assign({}, p.type && p.type !== 'TODO' ? { Type: p.type } : {}, p.client ? { Client: p.client } : {}, p.info || {});
+const infoHTML = Object.entries(facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 const creditsHTML = (p.credits || []).length ? `
   <section class="cs-credits">
     <div class="cs-credits-head"><span>Credits</span><span>(${pad(p.credits.length)})</span></div>
@@ -74,7 +75,7 @@ $('#caseStudy').innerHTML = `
     <p class="cs-tagline reveal">${esc(p.tagline)}</p>
     <dl class="cs-info reveal">${infoHTML}</dl>
   </header>
-  <figure class="cs-cover${p.coverNatural ? ' natural' : ''}"><img src="${esc(p.cover)}" alt="${esc(p.name)} cover"></figure>
+  <figure class="cs-cover${p.coverNatural ? ' natural' : ''}"><img src="${esc(p.cover)}" alt="${esc(p.coverAlt || p.name + ' — ' + p.tagline)}"></figure>
   <div class="cs-content">${blocksHTML}</div>
   ${creditsHTML}
   <section class="cs-cta reveal">

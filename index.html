@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohamed Zaky — Brand Identity Designer</title>
-  <meta name="description" content="Mohamed Zaky is a brand identity designer from Egypt crafting distinctive identities for Egypt, the Gulf and beyond.">
+  <meta name="description" content="Mohamed Zaky is a brand identity designer creating strategy-led identities for brands in Saudi Arabia and across the Gulf.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mohamed Zaky">
   <meta property="og:title" content="Mohamed Zaky — Brand Identity Designer">
@@ -44,7 +44,7 @@
       <div class="hero-meta">
         <span>(00) Portfolio — 2026</span>
         <span>Brand identity designer</span>
-        <span>Egypt — Worldwide</span>
+        <span>Gulf — Worldwide</span>
         <span id="localTime">—</span>
       </div>
       <!-- splash layer: shown on first visit, the hero itself becomes the welcome screen -->
@@ -62,27 +62,29 @@
       </h1>
       <div class="hero-foot">
         <h2 class="h2" data-lines>Brand identities<br>built to be <em>remembered.</em></h2>
-        <p>Strategy, identity and art direction for brands across Egypt, the Gulf and beyond.</p>
+        <p>Strategy, identity and art direction for brands across Saudi Arabia, the Gulf and beyond.</p>
         <a class="round" href="#about" data-cursor="Scroll">↓</a>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section id="about" class="about dark">
-      <div class="sec-bar"><span>(01) About</span><span>Egypt — Worldwide</span></div>
+      <div class="sec-bar"><span>(01) About</span><span>Gulf — Worldwide</span></div>
       <div class="about-grid">
         <figure class="portrait reveal"><img src="assets/portrait.jpg" alt="Portrait of Mohamed Zaky" loading="lazy"></figure>
         <div>
           <p class="about-big light-up" id="aboutBig">I’m Mohamed Zaky, a brand designer building identities with strategy, form and meaning.</p>
-          <p class="about-small reveal">Designing for clients across Egypt, Saudi Arabia, Kuwait and the UAE — from coffee and hospitality to fashion and retail.</p>
+          <p class="about-small reveal">Designing for clients in Saudi Arabia, Kuwait, the UAE, Egypt and the UK — from coffee and hospitality to fashion and retail.</p>
           <a class="text-link reveal" href="#services">Explore services ↓</a>
         </div>
       </div>
-      <div class="stats">
-        <div class="reveal"><b><span data-count="5">0</span>+</b><span>Years in design</span></div>
-                <div class="reveal"><b><span data-count="4">0</span></b><span>Countries</span></div>
-        <div class="reveal"><b>Top <span data-count="10">0</span></b><span>LogoJulio 2026</span></div>
+      <!-- build:stats -->
+      <div class="stats" id="stats">
+        <div class="reveal"><b><span data-count="6">6</span>+</b><span>Years in design</span></div>
+        <div class="reveal"><b><span data-count="5">5</span>+</b><span>Countries</span></div>
+        <div class="reveal"><a href="project.html?p=logofolio-26"><b>Top <span data-count="10">10</span></b><span>LogoJulio 2026 — logo redesign challenge</span></a></div>
       </div>
+      <!-- /build:stats -->
     </section>
 
     <!-- ============ SIGNATURE: glass object ============ -->
@@ -110,17 +112,24 @@
 
     <!-- ============ SELECTED WORK ============ -->
     <section id="work" class="work dark">
-      <div class="sec-bar"><span>(04) Selected work</span><span id="workCount">04 projects</span></div>
+      <div class="sec-bar"><span>(04) Selected work</span><span id="workCount"><!-- build:workCount -->04 projects<!-- /build:workCount --></span></div>
       <div class="sec-head"><h2 class="h1" data-lines>Selected <em>work</em></h2><p class="muted">Full case studies — the brief, the idea and the system behind each brand.</p></div>
       <div class="tiles" id="tiles"></div>
     </section>
 
     <!-- ============ INDEX ============ -->
     <section id="index" class="index dark">
-      <div class="sec-bar"><span>(05) All work</span><span><span id="indexCount">05</span> projects</span></div>
+      <div class="sec-bar"><span>(05) All work</span><span id="indexCount"><!-- build:indexCount -->07 projects<!-- /build:indexCount --></span></div>
       <div class="sec-head"><h2 class="h1" data-lines>All <em>work</em></h2><p class="muted">Every project in one place — hover to preview, click to open.</p></div>
       <ul class="index-list" id="indexList"></ul>
       <div class="ix-preview" id="ixPreview" aria-hidden="true"><img alt=""></div>
+    </section>
+
+    <!-- ============ CLIENTS & TESTIMONIALS (hidden until SITE.clients / SITE.testimonials have real content) ============ -->
+    <section id="clients" class="clients dark" hidden>
+      <div class="sec-bar"><span>(06) Clients</span><span>Selected collaborations</span></div>
+      <ul class="client-logos" id="clientLogos"></ul>
+      <div class="testimonials" id="testimonials"></div>
     </section>
 
   </main>

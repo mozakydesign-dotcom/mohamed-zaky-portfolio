@@ -87,19 +87,24 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target;
-    if (el.dataset.count !== undefined) {
-      const end = +el.dataset.count, t0 = performance.now();
+    if (el.dataset.count !== undefined && !reduced) {
+      // ease-out cubic: starts at 0, rises monotonically, never overshoots the target
+      const end = Math.max(0, +el.dataset.count || 0), t0 = performance.now();
       (function step(now) {
-        const t = Math.min(1, (now - t0) / 1400);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) requestAnimationFrame(step);
+        const t = Math.min(1, Math.max(0, (now - t0) / 1400));
+        el.textContent = Math.min(end, Math.max(0, Math.round(end * (1 - Math.pow(1 - t, 3)))));
+        if (t < 1) requestAnimationFrame(step); else el.textContent = end;
       })(t0);
     }
     el.classList.add('in');
     io.unobserve(el);
   });
 }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
-const observeReveals = (root = document) => $$('.reveal, [data-lines], [data-count]', root).forEach(el => io.observe(el));
+const observeReveals = (root = document) => {
+  // numbers ship with their final value; only zero them when we are about to animate
+  if (!reduced) $$('[data-count]', root).forEach(el => { if (!el.dataset.armed) { el.dataset.armed = '1'; el.textContent = '0'; } });
+  $$('.reveal, [data-lines], [data-count]', root).forEach(el => io.observe(el));
+};
 
 /* ---------- Clock + year ---------- */
 function startClock() {

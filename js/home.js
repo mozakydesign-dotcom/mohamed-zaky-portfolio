@@ -2,7 +2,7 @@
 const imgs = PROJECTS.map(p => p.thumb || p.cover);
 const projectHref = slug => `project.html?p=${encodeURIComponent(slug)}`;
 const N = PROJECTS.length;
-$('#indexCount').textContent = pad(N);
+$('#indexCount').textContent = `${pad(N)} projects`;
 
 /* =============== WELCOME (first visit) ===============
    The hero itself is the welcome screen: project images float around the
@@ -80,7 +80,7 @@ $('#workCount').textContent = `${pad(featured.length)} projects`;
 $('#tiles').innerHTML = featured.map((p, i) => `
   <a class="tile t${i % 4}" href="${projectHref(p.slug)}" data-cursor="View">
     <div class="tile-media"><img src="${p.thumb || p.cover}" alt="${p.name} — ${p.category}" loading="lazy"></div>
-    <div class="tile-cap"><span class="tile-num">${pad(i + 1)}</span><b>${p.name}</b><span class="tile-meta">${p.category} — ${p.year}</span><p class="tile-line">${p.tagline}</p></div>
+    <div class="tile-cap"><span class="tile-num">${pad(i + 1)}</span><b>${p.name}</b><span class="tile-meta">${p.category} — ${p.year}</span>${p.type && p.type !== 'TODO' ? `<span class="tile-type">${p.type}</span>` : ''}<p class="tile-line">${p.tagline}</p></div>
   </a>`).join('');
 
 /* =============== ALL WORK: a list; hovering a row shows its image =============== */
@@ -131,5 +131,14 @@ document.addEventListener('click', e => {
   e.preventDefault();
   expandTo(a.href, img);
 });
+
+/* =============== CLIENTS & TESTIMONIALS — shown only when real content exists =============== */
+(() => {
+  const S = window.SITE || {}, logos = (S.clients || []).filter(c => c && c.logo), quotes = (S.testimonials || []).filter(t => t && t.quote);
+  if (!logos.length && !quotes.length) return;
+  const sec = $('#clients'); sec.hidden = false;
+  $('#clientLogos').innerHTML = logos.map(c => `<li><img src="${c.logo}" alt="${c.name || ''}" loading="lazy"></li>`).join('');
+  $('#testimonials').innerHTML = quotes.map(t => `<figure class="testimonial reveal"><blockquote>“${t.quote}”</blockquote><figcaption>${t.name || ''}${t.role ? ` — ${t.role}` : ''}</figcaption></figure>`).join('');
+})();
 
 observeReveals();
