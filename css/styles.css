@@ -384,3 +384,5 @@ html.lenis, html.lenis body { height: auto; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
 .skip { position: fixed; left: 12px; top: -60px; z-index: 500; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; transition: top .3s; }
 .skip:focus { top: 12px; }
+
+.cs-video video { display: block; width: 100%; height: auto; }

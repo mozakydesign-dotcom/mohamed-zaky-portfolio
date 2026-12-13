@@ -9,6 +9,7 @@ document.title = `${p.name} — Case study — Mohamed Zaky`;
 document.querySelector('meta[name="description"]')?.setAttribute('content', `${p.name}: ${p.tagline} A brand identity case study by Mohamed Zaky.`);
 { const l = document.createElement('link'); l.rel = 'canonical'; l.href = `https://mohamed-zaky-portfolio.vercel.app/project.html?p=${encodeURIComponent(p.slug)}`; document.head.appendChild(l); }
 document.documentElement.style.setProperty('--accent', p.accent);
+if (p.paper) { document.body.style.setProperty('--bg', p.paper); document.body.style.background = p.paper; }
 if (p.dark) { // dark case study page in the project's own colour
   document.body.classList.remove('light'); document.body.classList.add('dark', 'case-dark');
   document.body.style.setProperty('--bg', p.dark); document.body.style.background = p.dark;
@@ -24,6 +25,7 @@ const render = {
     </section>`,
   quote: b => `<blockquote class="cs-quote" data-lines>${esc(b.text)}</blockquote>`,
   image: b => `<div class="cs-block">${img(b.src, p.name, b.board ? 'board' : '')}${b.caption ? `<p class="cs-caption">${esc(b.caption)}</p>` : ''}</div>`,
+  video: b => `<div class="cs-block"><figure class="cs-img cs-video reveal"><video src="${esc(b.src)}" ${b.poster ? `poster="${esc(b.poster)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.name)} animation"></video></figure></div>`,
   images: b => `<div class="cs-block cs-row-imgs" style="--n:${Math.min(4, (b.src || []).length)}">${(b.src || []).map(s => img(s, p.name, b.board ? 'board' : '')).join('')}</div>`,
   palette: b => `
     <section class="cs-text">
@@ -105,5 +107,12 @@ function parallax() {
   requestAnimationFrame(parallax);
 }
 if (!reduced) parallax();
+
+/* videos play only while on screen */
+const playWhenVisible = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+}), { threshold: 0.35 });
+$$('.cs-video video').forEach(v => { v.removeAttribute('autoplay'); playWhenVisible.observe(v); });
 
 observeReveals();

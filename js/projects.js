@@ -113,19 +113,51 @@ window.PROJECTS = [
   {
     slug: 'melh',
     name: 'Melh',
-    tagline: 'A contemporary Saudi dining identity, seasoned with cultural memory.',
+    tagline: 'Saudi flavours, wrapped in the patterns of home.',
     category: 'Restaurant Branding',
     year: 2025,
-    accent: '#5a1f26',
-    cover: 'assets/work/melh.jpg',
-    info: { Scope: 'Brand identity, pattern system, menu & packaging', Role: 'Brand designer', Industry: 'Hospitality', Location: 'Saudi Arabia' },
+    accent: '#5c212b',
+    paper: '#E6D6C8',           // light page background for this case study
+    cover: 'assets/work/melh/takeaway-box.webp',
+    info: {
+      Scope: 'Bilingual logo, monogram, pattern system, packaging, menu, storefront, social media',
+      Role: 'Brand designer',
+      Industry: 'Restaurant — burgers & fast food',
+      Location: 'Saudi Arabia',
+    },
     blocks: [
-      { type: 'text', label: 'The story', text: ['MELH draws from Saudi warmth and visual culture while staying current and intentional.'] },
-      { type: 'palette', label: 'Colour', colors: [
-        { hex: '#5a1f26', name: 'Sadu red', pct: 55 }, { hex: '#e9dcc6', name: 'Sand', pct: 30 }, { hex: '#1a1716', name: 'Charcoal', pct: 15 },
+      { type: 'video', src: 'assets/work/melh/logo-reveal.mp4', poster: 'assets/work/melh/logo-reveal-poster.webp' },
+      { type: 'text', label: 'The brand', text: [
+        'MELH (مِلح — “salt”) is a Saudi restaurant serving burgers and fast food with a local soul: Saudi flavours, served fast.',
+        'The identity had to feel contemporary and easy to read on the street, while carrying the warmth of Saudi visual culture.',
       ] },
+      { type: 'images', src: ['assets/work/melh/logo-dark.webp', 'assets/work/melh/logo-light.webp'] },
+      { type: 'text', label: 'Identity', text: [
+        'A flowing Arabic wordmark sits above a condensed Latin MELH, with the line “Saudi Flavors” underneath. Both scripts share the same weight and rhythm, so the logo reads as one mark in either language.',
+        'A round م monogram works as a stamp on boxes, cups and stickers.',
+      ] },
+      { type: 'text', label: 'Patterns', text: [
+        'Two pattern systems carry the brand: a bold geometric pattern inspired by Sadu weaving, and a lighter one built from palms and arched doorways drawn from traditional Saudi architecture.',
+      ] },
+      { type: 'images', src: ['assets/work/melh/pattern-sadu.webp', 'assets/work/melh/pattern-palm.webp'] },
+      { type: 'image', src: 'assets/work/melh/storefront.webp' },
+      { type: 'palette', label: 'Colour', colors: [
+        { hex: '#5C212B', name: 'Salt red', pct: 55 },
+        { hex: '#E6D6C8', name: 'Sand', pct: 35 },
+        { hex: '#1C1A19', name: 'Charcoal', pct: 10 },
+      ] },
+      { type: 'image', src: 'assets/work/melh/bag-set.webp' },
+      { type: 'image', src: 'assets/work/melh/table-burger.webp' },
+      { type: 'images', src: ['assets/work/melh/burger-box.webp', 'assets/work/melh/fast-food.webp'] },
+      { type: 'image', src: 'assets/work/melh/chair.webp' },
+      { type: 'text', label: 'Applications', text: [
+        'The system runs across takeaway boxes, bags, cups, wrapping paper, menus, the storefront, staff uniforms and social media — one recognisable world from the counter to the feed.',
+      ] },
+      { type: 'images', src: ['assets/work/melh/menu-flat.webp', 'assets/work/melh/menu-table.webp'] },
+      { type: 'image', src: 'assets/work/melh/social.webp' },
+      { type: 'image', src: 'assets/work/melh/staff-phone.webp' },
     ],
-    credits: [{ role: 'Brand identity', name: 'Mohamed Zaky' }],
+    credits: [{ role: 'Brand identity, packaging, art direction', name: 'Mohamed Zaky' }],
   },
   {
     slug: 'logofolio-26',
