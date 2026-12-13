@@ -372,6 +372,7 @@ window.PROJECTS = [
         'Each identity was reimagined with a focus on strategic thinking, simplicity, functionality and timeless design — while respecting the essence of the original brand.',
       ] },
       { type: 'image', src: 'assets/work/logofolio/01-sednaoui.webp' },
+      { type: 'image', src: 'assets/work/logofolio/02-kiriazi.webp' },
       { type: 'image', src: 'assets/work/logofolio/03-groppi.webp' },
       { type: 'image', src: 'assets/work/logofolio/04-elarosa.webp' },
       { type: 'image', src: 'assets/work/logofolio/05-misr.webp' },
