@@ -9,10 +9,25 @@ document.title = `${p.name} — Case study — Mohamed Zaky`;
 document.querySelector('meta[name="description"]')?.setAttribute('content', `${p.name}: ${p.tagline} A brand identity case study by Mohamed Zaky.`);
 { const l = document.createElement('link'); l.rel = 'canonical'; l.href = `https://mohamed-zaky-portfolio.vercel.app/project.html?p=${encodeURIComponent(p.slug)}`; document.head.appendChild(l); }
 document.documentElement.style.setProperty('--accent', p.accent);
-if (p.paper) { document.body.style.setProperty('--bg', p.paper); document.body.style.background = p.paper; }
-if (p.dark) { // dark case study page in the project's own colour
-  document.body.classList.remove('light'); document.body.classList.add('dark', 'case-dark');
-  document.body.style.setProperty('--bg', p.dark); document.body.style.background = p.dark;
+/* Each case study wears its brand: fonts, colours and type style come from project.theme */
+const t = p.theme;
+if (t) {
+  if (t.fonts) {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = `https://fonts.googleapis.com/css2?family=${t.fonts}&display=swap`;
+    document.head.appendChild(l);
+  }
+  const lum = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000; };
+  const dark = lum(t.bg) < 128;
+  document.body.classList.remove('light'); document.body.classList.add('themed', dark ? 'dark' : 'light');
+  const st = document.body.style;
+  st.background = t.bg;
+  [['--bg', t.bg], ['--fg', t.fg], ['--muted', t.muted], ['--line', t.line], ['--panel', t.panel || t.fg], ['--panel-fg', t.panelFg || t.bg],
+   ['--cs-display', t.display], ['--cs-body', t.body], ['--cs-weight', t.weight], ['--cs-track', t.track], ['--cs-body-size', t.bodySize || 1]]
+    .forEach(([k, v]) => v !== undefined && st.setProperty(k, v));
+  if (t.upper) document.body.classList.add('cs-upper');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.bg);
 }
 
 const img = (src, alt, cls = '') => `<figure class="cs-img ${cls} reveal"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></figure>`;

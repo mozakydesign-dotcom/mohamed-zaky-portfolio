@@ -374,11 +374,7 @@ html.lenis, html.lenis body { height: auto; }
   .ln > span { transform: none !important; }
 }
 
-/* dark case study (e.g. Ghazl) */
-.case.case-dark { --fg: var(--paper); --muted: #a8988c; --line: rgba(239,236,229,.14); color: var(--paper); }
-.case.case-dark .cs-img { background: transparent; }
-.case.case-dark .cs-cta { background: rgba(239,236,229,.06); }
-.case.case-dark .pill-lg:hover { background: var(--paper); color: var(--ink); }
+
 
 /* ============ Accessibility ============ */
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
@@ -386,3 +382,23 @@ html.lenis, html.lenis body { height: auto; }
 .skip:focus { top: 12px; }
 
 .cs-video video { display: block; width: 100%; height: auto; }
+
+/* ============ Themed case studies (each project's own identity) ============ */
+.case.themed { color: var(--fg); }
+.themed .cs-title, .themed .cs-quote, .themed .keywords, .themed .cs-next-name, .themed .credit b, .themed .cs-cta h2 {
+  font-family: var(--cs-display); font-weight: var(--cs-weight); letter-spacing: var(--cs-track);
+}
+.themed.cs-upper .cs-title, .themed.cs-upper .cs-next-name, .themed.cs-upper .keywords, .themed.cs-upper .cs-cta h2 { text-transform: uppercase; }
+.themed .cs-title { line-height: .9; }
+.themed .cs-quote { line-height: 1.08; max-width: 20ch; }
+.themed .cs-tagline, .themed .cs-body p, .themed .cs-info dd, .themed .credit span, .themed .pal-name {
+  font-family: var(--cs-body); font-size: calc(1em * var(--cs-body-size));
+}
+.themed .cs-body p { font-size: calc(clamp(19px, 1.8vw, 28px) * var(--cs-body-size)); letter-spacing: 0; line-height: 1.32; }
+.themed .cs-tagline { font-size: calc(clamp(18px, 1.8vw, 28px) * var(--cs-body-size)); font-style: italic; letter-spacing: 0; }
+.themed .cs-img { background: transparent; }
+.themed .cs-cta { background: var(--panel); color: var(--panel-fg); }
+.themed .cs-cta .eyebrow { color: inherit; opacity: .7; }
+.themed .cs-cta em { color: inherit; opacity: .6; }
+.themed .pill-lg:hover { background: var(--panel-fg); color: var(--panel); }
+.themed .cs-label, .themed .cs-topline, .themed .cs-credits-head { letter-spacing: .12em; }

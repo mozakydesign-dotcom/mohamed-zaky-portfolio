@@ -24,8 +24,13 @@ window.PROJECTS = [
     category: 'Brand Identity',
     year: 2026,
     accent: '#523429',
-    dark: '#221512',            // page background for this case study
     cover: 'assets/work/ghazl/11.webp',
+    theme: {                   // the case-study page takes the brand's own look
+      fonts: 'Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400',
+      display: '"Italiana", serif', body: '"Cormorant Garamond", serif',
+      weight: 400, track: '0.02em', upper: true, bodySize: 1.15,
+      bg: '#221512', fg: '#D8C2A0', muted: '#9A8470', line: 'rgba(216,194,160,.18)', panel: '#523429', panelFg: '#E8D6B8',
+    },
     info: {
       Scope: 'Logo (Arabic + Latin wordmark, winged gazelle mark), visual identity, packaging, social media',
       Role: 'Brand designer',
@@ -78,8 +83,13 @@ window.PROJECTS = [
     category: 'Branding & Packaging',
     year: 2026,
     accent: '#404b3a',
-    dark: '#000000',            // page background for this case study
     cover: 'assets/work/sakin/03-chair-bag.webp',
+    theme: {
+      fonts: 'Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400',
+      display: '"Marcellus", serif', body: '"Cormorant Garamond", serif',
+      weight: 400, track: '0.04em', upper: true, bodySize: 1.15,
+      bg: '#0B0C0A', fg: '#E3DDCB', muted: '#8F8B7C', line: 'rgba(227,221,203,.16)', panel: '#2F3A2E', panelFg: '#E3DDCB',
+    },
     info: {
       Deliverables: 'Logo, bilingual typography, calligraphy, colour palette, packaging, cups, bags, menus, social media',
       Role: 'Brand designer',
@@ -137,8 +147,13 @@ window.PROJECTS = [
     category: 'Restaurant Branding',
     year: 2025,
     accent: '#5c212b',
-    paper: '#E6D6C8',           // light page background for this case study
     cover: 'assets/work/melh/bag-set.webp',
+    theme: {
+      fonts: 'Gloock&family=Gilda+Display',
+      display: '"Gloock", serif', body: '"Gilda Display", serif',
+      weight: 400, track: '0', upper: true, bodySize: 1.05,
+      bg: '#E6D6C8', fg: '#5C212B', muted: '#8A5A5F', line: 'rgba(92,33,43,.2)', panel: '#5C212B', panelFg: '#E6D6C8',
+    },
     info: {
       Deliverables: 'Visual identity, illustration, packaging, social media design, logo animation',
       Role: 'Branding & animation',
