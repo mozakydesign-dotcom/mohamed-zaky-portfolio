@@ -5,8 +5,6 @@
 
    Project fields
    - slug, name, tagline, year, cover, accent (card colour)
-   - type: 'Client project — Saudi Arabia' or 'Self-initiated concept' (hidden while 'TODO')
-   - client: optional client name (shown only when filled)
    - info: the table under the title, e.g. { Scope: '...', Role: '...', Industry: '...', Year: '...' }
    - credits: [{ role, name }]
    - blocks: the case study, top to bottom. Block types:
@@ -34,8 +32,6 @@ window.PROJECTS = [
       weight: 400, track: '0.02em', upper: true, bodySize: 1.15,
       bg: '#221512', fg: '#D8C2A0', muted: '#9A8470', line: 'rgba(216,194,160,.18)', panel: '#523429', panelFg: '#E8D6B8',
     },
-    type: 'TODO',                // TODO: 'Client project — [Country]' or 'Self-initiated concept' (not shown while TODO)
-    client: '',                  // optional client name, shown only when filled
     info: {
       Scope: 'Bilingual logo, winged gazelle mark, packaging, social media',
       Role: 'Brand designer',
@@ -80,8 +76,6 @@ window.PROJECTS = [
       weight: 400, track: '0.04em', upper: true, bodySize: 1.15,
       bg: '#0B0C0A', fg: '#E3DDCB', muted: '#8F8B7C', line: 'rgba(227,221,203,.16)', panel: '#2F3A2E', panelFg: '#E3DDCB',
     },
-    type: 'TODO',                // TODO: 'Client project — [Country]' or 'Self-initiated concept' (not shown while TODO)
-    client: '',                  // optional client name, shown only when filled
     info: {
       Scope: 'Bilingual logo, calligraphy, packaging, menus, social media',
       Role: 'Brand designer',
@@ -136,8 +130,6 @@ window.PROJECTS = [
       weight: 400, track: '0', upper: true, bodySize: 1.05,
       bg: '#E6D6C8', fg: '#5C212B', muted: '#8A5A5F', line: 'rgba(92,33,43,.2)', panel: '#5C212B', panelFg: '#E6D6C8',
     },
-    type: 'TODO',                // TODO: 'Client project — [Country]' or 'Self-initiated concept' (not shown while TODO)
-    client: '',                  // optional client name, shown only when filled
     info: {
       Scope: 'Visual identity, illustration, packaging, social media, logo animation',
       Role: 'Brand designer',
@@ -182,8 +174,6 @@ window.PROJECTS = [
       weight: 400, track: '0.01em', upper: true, bodySize: 0.95,
       bg: '#0D0D0D', fg: '#F2EDEC', muted: '#8E8686', line: 'rgba(242,237,236,.14)', panel: '#D0141E', panelFg: '#FFFFFF',
     },
-    type: 'TODO',                // TODO: 'Client project — [Country]' or 'Self-initiated concept' (not shown while TODO)
-    client: '',                  // optional client name, shown only when filled
     info: {
       Scope: 'Logo, logo animation, packaging, stationery, signage, social media',
       Role: 'Brand designer',
@@ -234,8 +224,6 @@ window.PROJECTS = [
       weight: 500, track: '0.06em', upper: true, bodySize: 0.95,
       bg: '#F5F7F9', fg: '#1E4660', muted: '#7D93A3', line: 'rgba(30,70,96,.16)', panel: '#23506C', panelFg: '#F5F7F9',
     },
-    type: 'TODO',                // TODO: 'Client project — [Country]' or 'Self-initiated concept' (not shown while TODO)
-    client: '',                  // optional client name, shown only when filled
     info: {
       Scope: 'Arabic calligraphic logo, logo animation, packaging, tags, digital',
       Role: 'Brand designer',
@@ -284,8 +272,6 @@ window.PROJECTS = [
       weight: 800, track: '-0.02em', upper: false, bodySize: 0.92,
       bg: '#F1E6E5', fg: '#3F5E4D', muted: '#7E8C83', line: 'rgba(63,94,77,.18)', panel: '#496B58', panelFg: '#F1E6E5',
     },
-    type: 'TODO',                // TODO: 'Client project — [Country]' or 'Self-initiated concept' (not shown while TODO)
-    client: '',                  // optional client name, shown only when filled
     info: {
       Scope: 'Logo, logo animation, icon, signage, cups, social media',
       Role: 'Brand designer',
@@ -328,7 +314,6 @@ window.PROJECTS = [
       weight: 400, track: '0.02em', upper: true, bodySize: 1,
       bg: '#F2F2F2', fg: '#111111', muted: '#6B6B6B', line: 'rgba(17,17,17,.14)', panel: '#111111', panelFg: '#F2F2F2',
     },
-    type: 'Self-initiated — LogoJulio 2026',
     info: {
       Scope: '20 bilingual logo redesigns',
       Role: 'Logo designer',

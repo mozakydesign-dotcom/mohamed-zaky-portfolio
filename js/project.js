@@ -60,7 +60,7 @@ const render = {
 };
 
 const blocksHTML = (p.blocks || []).map(b => (render[b.type] ? render[b.type](b) : '')).join('');
-const facts = Object.assign({}, p.type && p.type !== 'TODO' ? { Type: p.type } : {}, p.client ? { Client: p.client } : {}, p.info || {});
+const facts = p.info || {};
 const infoHTML = Object.entries(facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 const creditsHTML = (p.credits || []).length ? `
   <section class="cs-credits">
