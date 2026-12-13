@@ -499,3 +499,14 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 
 .tile-media.fit-contain { background: #141414; }
 .tile-media.fit-contain img { object-fit: contain; }
+
+/* ============ Meaning ♛ before form — larger, chess queen ============ */
+.signature { min-height: 100vh; justify-content: space-between; }
+.sig-line { gap: clamp(8px, 1.5vw, 24px); }
+.sig-word { font-size: clamp(48px, 7.6vw, 150px); letter-spacing: -0.045em; white-space: nowrap; }
+.sig-obj { width: clamp(150px, 21vw, 360px); aspect-ratio: 3 / 5; }
+.sig-obj.no-webgl::after { content: "♛"; font-size: 16vw; animation: none; }
+@media (max-width: 640px) {
+  .sig-word { font-size: 16vw; }
+  .sig-obj { width: 52vw; }
+}

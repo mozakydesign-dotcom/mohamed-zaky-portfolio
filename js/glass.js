@@ -4,6 +4,7 @@
    ========================================================= */
 import * as THREE from 'three';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { makeQueen } from './chess.js';
 
 const host = document.getElementById('glassHost');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,8 +23,8 @@ function init() {
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 30);
-  camera.position.set(0, 0, 7);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
+  camera.position.set(0, 0.3, 9);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
@@ -34,25 +35,17 @@ function init() {
   grad.addColorStop(0, 'rgba(239,236,229,0.35)'); grad.addColorStop(0.4, 'rgba(239,236,229,0.08)'); grad.addColorStop(1, 'rgba(13,13,12,0)');
   gx.fillStyle = grad; gx.fillRect(0, 0, 512, 512);
   const glowTex = new THREE.CanvasTexture(gc); glowTex.colorSpace = THREE.SRGBColorSpace;
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, toneMapped: false, depthWrite: false }));
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, toneMapped: false, depthWrite: false }));
   glow.position.z = -2.5;
   scene.add(glow);
 
   const glass = new THREE.MeshPhysicalMaterial({
     color: 0xffffff, metalness: 0, roughness: 0.04,
-    transmission: 1, thickness: 0.5, ior: 1.45, dispersion: 6,
+    transmission: 1, thickness: 0.9, ior: 1.45, dispersion: 6,
     clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6,
   });
-  const star = new THREE.Group();
-  const arm = new THREE.CapsuleGeometry(0.2, 1.9, 12, 32);
-  for (let k = 0; k < 4; k++) {
-    const m = new THREE.Mesh(arm, glass);
-    m.rotation.z = (k * Math.PI) / 4;
-    m.scale.z = 0.75;
-    star.add(m);
-  }
-  const core = new THREE.Mesh(new THREE.SphereGeometry(0.26, 32, 32), glass);
-  star.add(core);
+  // a glass queen — chess, without a cross
+  const star = makeQueen(THREE, glass);
   scene.add(star);
 
   function resize() {
@@ -78,7 +71,7 @@ function init() {
     speed += (target - speed) * 0.06;
     if (!reducedMotion) angle += speed * dt;
     tx += (mx - tx) * 0.05; ty += (my - ty) * 0.05;
-    star.rotation.set(ty * 0.45 + Math.sin(angle * 0.7) * 0.25, tx * 0.6 + Math.cos(angle * 0.5) * 0.35, angle);
+    star.rotation.set(0.1 + ty * 0.18, angle + tx * 0.5, tx * -0.06);   // stays upright, turns on its axis
     renderer.render(scene, camera);
     raf = requestAnimationFrame(loop);
   }
