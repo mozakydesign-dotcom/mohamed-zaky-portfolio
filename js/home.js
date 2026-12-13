@@ -86,7 +86,7 @@ const featured = PROJECTS.slice(0, FEATURED);
 $('#workCount').textContent = `${pad(featured.length)} projects`;
 $('#tiles').innerHTML = featured.map((p, i) => `
   <a class="tile t${i % 4}" href="${projectHref(p.slug)}" data-cursor="View">
-    <div class="tile-media">${pic(p.thumb || p.cover, `${p.name} — ${p.tagline}`, { sizes: '(max-width: 1000px) 100vw, 50vw' })}</div>
+    <div class="tile-media${p.thumbFit === 'contain' ? ' fit-contain' : ''}">${pic(p.thumb || p.cover, `${p.name} — ${p.tagline}`, { sizes: '(max-width: 1000px) 100vw, 50vw' })}</div>
     <div class="tile-cap"><span class="tile-num">${pad(i + 1)}</span><b>${p.name}</b><span class="tile-meta">${p.category} — ${p.year}</span><p class="tile-line">${p.tagline}</p></div>
   </a>`).join('');
 

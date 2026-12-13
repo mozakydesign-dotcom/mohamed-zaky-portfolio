@@ -496,3 +496,6 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 /* a transparent shield over case-study media, so "Save image as…" has nothing to grab */
 .cs-img, .cs-cover, .tile-media { position: relative; }
 .cs-img::after, .cs-cover::after, .tile-media::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+
+.tile-media.fit-contain { background: #141414; }
+.tile-media.fit-contain img { object-fit: contain; }

@@ -304,9 +304,10 @@ window.PROJECTS = [
     category: 'Logo Design',
     year: 2026,
     accent: '#111111',
-    cover: 'assets/work/logofolio/00-title.webp',
+    cover: 'assets/work/logofolio/00-cover-julio.webp',
     coverNatural: true,         // show the cover at its own shape (no cropping)
-    thumb: 'assets/work/logofolio/00-thumb.webp',   // image used on the home page
+    thumb: 'assets/work/logofolio/00-cover-julio.webp',
+    thumbFit: 'contain',        // show the whole title card on the home page
     noFloat: true,              // keep out of the welcome-screen images
     theme: {
       fonts: 'Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400',
