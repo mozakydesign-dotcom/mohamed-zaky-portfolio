@@ -80,7 +80,7 @@ $('#workCount').textContent = `${pad(featured.length)} projects`;
 $('#tiles').innerHTML = featured.map((p, i) => `
   <a class="tile t${i % 4}" href="${projectHref(p.slug)}" data-cursor="View">
     <div class="tile-media"><img src="${p.thumb || p.cover}" alt="${p.name} — ${p.category}" loading="lazy"></div>
-    <div class="tile-cap"><b>${p.name}</b><span>${p.category}</span><span>${p.year}</span></div>
+    <div class="tile-cap"><span class="tile-num">${pad(i + 1)}</span><b>${p.name}</b><span class="tile-meta">${p.category} — ${p.year}</span><p class="tile-line">${p.tagline}</p></div>
   </a>`).join('');
 
 /* =============== ALL WORK: a list; hovering a row shows its image =============== */

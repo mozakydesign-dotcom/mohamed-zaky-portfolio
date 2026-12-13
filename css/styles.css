@@ -415,3 +415,37 @@ html.lenis, html.lenis body { height: auto; }
   body.welcome-on .welcome { bottom: 9vh; }
   body.welcome-on .hero-meta { position: relative; z-index: 2; }
 }
+
+/* ============ Refinement pass ============ */
+/* calmer rhythm and readable labels */
+.sec-bar, .sig-bar, .hero-meta, .footer-bar, .label, .eyebrow { font-size: 12px; }
+.hero { min-height: 92svh; }
+.signature { min-height: 72vh; padding-top: 80px; padding-bottom: 80px; }
+.about { padding-bottom: 110px; }
+.about-grid { align-items: center; }
+.services { padding: 110px var(--gutter) 120px; }
+.work { padding-top: 110px; }
+.index { padding-top: 110px; }
+.sec-head { margin-bottom: 64px; }
+
+/* Selected work: a clean, even 2-column grid */
+.tiles { grid-template-columns: 1fr 1fr; gap: 80px var(--gutter); }
+.tile.t0, .tile.t1, .tile.t2, .tile.t3 { grid-column: auto; margin-top: 0; }
+.tile .tile-media, .tile.t1 .tile-media, .tile.t2 .tile-media { aspect-ratio: 16 / 11; }
+.tile:nth-child(even) { margin-top: 120px; }
+.tile-cap { grid-template-columns: auto 1fr auto; column-gap: 14px; row-gap: 6px; padding-top: 16px; align-items: baseline; }
+.tile-num { font-size: 12px; color: var(--muted); }
+.tile-cap b { font-size: clamp(24px, 2.4vw, 38px); letter-spacing: -0.03em; }
+.tile-meta { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; justify-self: end; }
+.tile-line { grid-column: 2 / -1; font-size: 15px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; max-width: 42ch; }
+@media (max-width: 1000px) {
+  .tiles { grid-template-columns: 1fr; gap: 56px; }
+  .tile:nth-child(even) { margin-top: 0; }
+  .tile-meta { grid-column: 2 / -1; justify-self: start; }
+}
+@media (max-width: 640px) {
+  .sec-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 40px; }
+  .sec-head p { justify-self: start; }
+  .signature .sig-bar:last-child { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+}
