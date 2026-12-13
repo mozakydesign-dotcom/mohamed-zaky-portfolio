@@ -44,6 +44,7 @@ function cycleRole() {
     setTimeout(() => { im.src = floatImgs[(floatImgs.indexOf(im.getAttribute('src')) + 1) % floatImgs.length]; f.classList.toggle('flip', false); }, 300);
   }, 1400);
 }
+let autoEnter = 0;
 function openWelcome() {
   welcomeOn = true;
   scrollTo(0, 0); lenis && lenis.scrollTo(0, { immediate: true });
@@ -53,10 +54,12 @@ function openWelcome() {
   lenis && lenis.stop();
   cycleRole();
   requestAnimationFrame(floatTick);
+  clearTimeout(autoEnter);
+  autoEnter = setTimeout(enterSite, 2500);    // the intro never holds the visitor for long
 }
 function enterSite() {
-  if (!welcomeOn) return;
-  clearInterval(roleTimer); clearInterval(shuffleTimer);
+  if (!welcomeOn || document.body.classList.contains('entered')) return;
+  clearTimeout(autoEnter); clearInterval(roleTimer); clearInterval(shuffleTimer);
   document.body.classList.add('entered');
   document.documentElement.classList.toggle('intro-lock', false);
   lenis && lenis.start();
@@ -64,7 +67,11 @@ function enterSite() {
   store.set('mzEntered', '1');
 }
 $('#enterBtn').addEventListener('click', enterSite);
-addEventListener('keydown', e => { if (welcomeOn && e.key === 'Enter') enterSite(); });
+$('#skipIntro').addEventListener('click', enterSite);
+addEventListener('keydown', e => { if (welcomeOn && ['Enter', 'Escape', ' ', 'ArrowDown', 'PageDown'].includes(e.key)) enterSite(); });
+/* scrolling or swiping also dismisses the intro */
+addEventListener('wheel', e => { if (welcomeOn && Math.abs(e.deltaY) > 4) enterSite(); }, { passive: true });
+addEventListener('touchmove', () => { if (welcomeOn) enterSite(); }, { passive: true });
 $('#replayIntro').addEventListener('click', openWelcome);
 document.body.classList.add('ready');
 if (!(store.get('mzEntered') || reduced || location.hash)) openWelcome();
@@ -140,5 +147,8 @@ document.addEventListener('click', e => {
   $('#clientLogos').innerHTML = logos.map(c => `<li><img src="${c.logo}" alt="${c.name || ''}" loading="lazy"></li>`).join('');
   $('#testimonials').innerHTML = quotes.map(t => `<figure class="testimonial reveal"><blockquote>“${t.quote}”</blockquote><figcaption>${t.name || ''}${t.role ? ` — ${t.role}` : ''}</figcaption></figure>`).join('');
 })();
+
+/* touch devices get a hint that matches what they can do */
+if (!finePointer) { const hint = $('#indexHint'); if (hint) hint.textContent = 'Every project in one place — tap to open.'; }
 
 observeReveals();

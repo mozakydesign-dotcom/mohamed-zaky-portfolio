@@ -472,3 +472,13 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 640px) {
   .nav-direct { display: flex; gap: 22px; font-size: 16px; font-weight: 500; letter-spacing: 0; margin-top: 18px; color: rgba(255,255,255,.7); }
 }
+
+/* ============ Phase 3: UX ============ */
+.skip-intro { background: none; border: 0; font: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 6px 10px; }
+.skip-intro:focus-visible, .enter:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+/* no custom cursor on touch or coarse pointers */
+@media (hover: none), (pointer: coarse) { .cursor { display: none !important; } }
+/* mobile menu: keep the last item clear of the home indicator */
+@media (max-width: 640px) { .nav { padding-bottom: calc(48px + env(safe-area-inset-bottom)); } }
+/* grey body text on dark sections: comfortably above 4.5:1 (#9A968E on #0D0D0C ≈ 6.6:1) */
+.dark { --muted: #9A968E; }
