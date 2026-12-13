@@ -510,3 +510,20 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
   .sig-word { font-size: 16vw; }
   .sig-obj { width: 52vw; }
 }
+
+/* hero meta: two compact lines, grouped left and right */
+.hero-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.hero-meta p { line-height: 1.45; }
+.hero-meta .hm-id b { font-weight: 600; }
+.hero-meta .hm-year { text-align: right; }
+/* vertical name tag: two lines set close together */
+.wm-tag { flex-direction: column; gap: .35em; line-height: 1.15; }
+/* About without the stats row: tighter, balanced block */
+.about { padding-bottom: 120px; }
+.about-grid { align-items: end; gap: clamp(24px, 4vw, 64px); }
+.about-small { margin-top: 22px; }
+.text-link { margin-top: 18px; }
+
+/* Glass queen: grab to spin */
+.sig-obj { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sig-obj.grabbing { cursor: grabbing; }

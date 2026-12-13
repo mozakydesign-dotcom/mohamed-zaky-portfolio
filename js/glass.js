@@ -1,9 +1,13 @@
 /* =========================================================
-   A small glass asterisk (✳) that sits inside the "Strategy ✳ Craft" line.
-   Built with three.js. It spins, follows the mouse, and spins faster on hover.
+   The clear glass queen in the "Meaning ♛ before form" line.
+   Built with three.js. It is drawn as see-through glass: the dark page
+   shows through the body, and only the edges and studio-light
+   reflections are bright.
+   - It turns to face the mouse, quickly but smoothly.
+   - Grab it and drag to spin it; let go and it keeps spinning, then settles.
+   - It spins a little faster while the mouse is over it.
    ========================================================= */
 import * as THREE from 'three';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { makeQueen } from './chess.js';
 
 const host = document.getElementById('glassHost');
@@ -13,40 +17,59 @@ const ok = (() => { try { const c = document.createElement('canvas'); return !!(
 if (host && ok) init();
 else if (host) host.classList.add('no-webgl');
 
+/* Glass look: a bright rim where the surface turns away from you (fresnel),
+   soft "softbox" reflections, and an almost clear middle. It is added on top
+   of the page, so whatever is behind the queen stays visible. */
+function glassMaterial(side, strength) {
+  return new THREE.ShaderMaterial({
+    side, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uStrength: { value: strength } },
+    vertexShader: `
+      varying vec3 vN; varying vec3 vV;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vN = normalize(normalMatrix * normal);
+        vV = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform float uStrength;
+      varying vec3 vN; varying vec3 vV;
+      float box(vec3 r, vec3 d, float a, float b) { return smoothstep(a, b, dot(r, normalize(d))); }
+      void main() {
+        vec3 n = normalize(vN); vec3 v = normalize(vV);
+        if (dot(n, v) < 0.0) n = -n;
+        float f = 1.0 - clamp(dot(n, v), 0.0, 1.0);
+        // edge light, with a faint prism split at the very rim
+        vec3 rim = vec3(pow(f, 2.6), pow(f, 2.9), pow(f, 2.3));
+        vec3 r = reflect(-v, n);
+        // two tall softboxes left and right, and a soft top light
+        float s = box(r, vec3(0.75, 0.25, 0.6), 0.86, 0.98) * 0.9
+                + box(r, vec3(-0.8, 0.1, 0.55), 0.9, 0.985) * 0.55
+                + box(r, vec3(0.0, 1.0, 0.25), 0.8, 0.99) * 0.35;
+        vec3 col = rim * 0.95 + vec3(s) + vec3(0.015);
+        gl_FragColor = vec4(col * uStrength, 1.0);
+      }`,
+  });
+}
+
 function init() {
-  const BG = 0x0D0D0C;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setClearColor(BG, 0);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
+  renderer.setClearColor(0x000000, 0);
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
   camera.position.set(0, 0.3, 9);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  // a soft glow behind the glass so it has light to bend
-  const gc = document.createElement('canvas'); gc.width = gc.height = 512;
-  const gx = gc.getContext('2d');
-  const grad = gx.createRadialGradient(256, 256, 10, 256, 256, 256);
-  grad.addColorStop(0, 'rgba(239,236,229,0.35)'); grad.addColorStop(0.4, 'rgba(239,236,229,0.08)'); grad.addColorStop(1, 'rgba(13,13,12,0)');
-  gx.fillStyle = grad; gx.fillRect(0, 0, 512, 512);
-  const glowTex = new THREE.CanvasTexture(gc); glowTex.colorSpace = THREE.SRGBColorSpace;
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, toneMapped: false, depthWrite: false }));
-  glow.position.z = -2.5;
-  scene.add(glow);
-
-  const glass = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, metalness: 0, roughness: 0.04,
-    transmission: 1, thickness: 0.9, ior: 1.45, dispersion: 6,
-    clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6,
-  });
-  // a glass queen — chess, without a cross
-  const star = makeQueen(THREE, glass);
-  scene.add(star);
+  // back faces first (dimmer: the far wall seen through the glass), then front faces
+  const pivot = new THREE.Group();
+  const back = makeQueen(THREE, glassMaterial(THREE.BackSide, 0.45));
+  const front = makeQueen(THREE, glassMaterial(THREE.FrontSide, 1));
+  back.renderOrder = 0; front.renderOrder = 1;
+  pivot.add(back, front);
+  scene.add(pivot);
 
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
@@ -56,22 +79,75 @@ function init() {
   new ResizeObserver(resize).observe(host);
   resize();
 
-  let mx = 0, my = 0, tx = 0, ty = 0, speed = 0.6, target = 0.6, angle = 0;
-  addEventListener('pointermove', e => { mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1; });
-  host.addEventListener('pointerenter', () => { target = 6; });
-  host.addEventListener('pointerleave', () => { target = 0.6; });
+  /* ---------- interaction ---------- */
+  const BASE = reducedMotion ? 0 : 0.5;          // idle spin (radians per second)
+  let spin = BASE, hoverBoost = 0, angle = 0;
+  let lookX = 0, lookY = 0, aimX = 0, aimY = 0;   // where the queen leans (follows the mouse)
+  let dragging = false, lastX = 0, lastY = 0, lastT = 0, dragTilt = 0, tiltVel = 0;
 
-  let visible = false, raf = 0;
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { cancelAnimationFrame(raf); last = performance.now(); loop(); } }).observe(host);
+  // lean toward the pointer, measured from the queen itself
+  addEventListener('pointermove', e => {
+    if (dragging) return;
+    const b = host.getBoundingClientRect();
+    const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+    aimX = Math.max(-1, Math.min(1, (e.clientX - cx) / (innerWidth * 0.5)));
+    aimY = Math.max(-1, Math.min(1, (e.clientY - cy) / (innerHeight * 0.5)));
+  }, { passive: true });
 
-  let last = performance.now();
+  host.addEventListener('pointerenter', () => { hoverBoost = 1; });
+  host.addEventListener('pointerleave', () => { hoverBoost = 0; });
+
+  host.addEventListener('pointerdown', e => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+    host.setPointerCapture(e.pointerId);
+    host.classList.add('grabbing');
+  });
+  host.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const now = performance.now();
+    const dt = Math.max(8, now - lastT) / 1000;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    const k = 6 / host.clientWidth;               // a full-width drag is about one turn
+    angle += dx * k;
+    spin = spin * 0.4 + (dx * k / dt) * 0.6;      // remember the flick speed
+    dragTilt = Math.max(-0.6, Math.min(0.6, dragTilt + dy * k * 0.5));
+    lastX = e.clientX; lastY = e.clientY; lastT = now;
+  });
+  const release = e => {
+    if (!dragging) return;
+    dragging = false; host.classList.remove('grabbing');
+    if (host.hasPointerCapture?.(e.pointerId)) host.releasePointerCapture(e.pointerId);
+    spin = Math.max(-25, Math.min(25, spin));
+  };
+  host.addEventListener('pointerup', release);
+  host.addEventListener('pointercancel', release);
+
+  /* ---------- render loop (only while on screen) ---------- */
+  let visible = false, raf = 0, last = performance.now();
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (visible) { cancelAnimationFrame(raf); last = performance.now(); loop(); }
+  }).observe(host);
+
   function loop(now = performance.now()) {
     if (!visible) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    speed += (target - speed) * 0.06;
-    if (!reducedMotion) angle += speed * dt;
-    tx += (mx - tx) * 0.05; ty += (my - ty) * 0.05;
-    star.rotation.set(0.1 + ty * 0.18, angle + tx * 0.5, tx * -0.06);   // stays upright, turns on its axis
+    const ease = 1 - Math.exp(-dt * 9);            // fast but smooth follow, same feel at any frame rate
+
+    if (!dragging) {
+      // a flick keeps spinning, then slows back to the idle spin (faster while hovered)
+      const rest = BASE * (1 + hoverBoost * 3);
+      spin += (rest - spin) * (1 - Math.exp(-dt * 1.6));
+      angle += spin * dt;
+      // the drag tilt springs back upright
+      tiltVel += (-dragTilt * 40 - tiltVel * 9) * dt;
+      dragTilt += tiltVel * dt;
+    }
+    lookX += (aimX - lookX) * ease;
+    lookY += (aimY - lookY) * ease;
+
+    pivot.rotation.set(0.08 + lookY * 0.35 + dragTilt, angle + lookX * 0.9, -lookX * 0.12);
+    pivot.position.set(lookX * 0.18, -lookY * 0.12, 0);
     renderer.render(scene, camera);
     raf = requestAnimationFrame(loop);
   }

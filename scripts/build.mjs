@@ -30,7 +30,7 @@ const statHTML = stats.map(s => {
   const inner = `<b>${num}</b><span>${esc(s.label)}</span>`;
   return `        <div class="reveal">${s.href ? `<a href="${esc(s.href)}">${inner}</a>` : inner}</div>`;
 }).join('\n');
-index = replaceBlock(index, 'stats', `\n      <div class="stats" id="stats">\n${statHTML}\n      </div>\n      `);
+if (index.includes('<!-- build:stats -->')) index = replaceBlock(index, 'stats', `\n      <div class="stats" id="stats">\n${statHTML}\n      </div>\n      `);
 index = replaceBlock(index, 'workCount', `${pad(Math.min(FEATURED, PROJECTS.length))} projects`);
 index = replaceBlock(index, 'indexCount', `${pad(PROJECTS.length)} projects`);
 write('index.html', index);
