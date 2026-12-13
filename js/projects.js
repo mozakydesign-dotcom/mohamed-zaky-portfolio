@@ -32,7 +32,7 @@ window.PROJECTS = [
       bg: '#221512', fg: '#D8C2A0', muted: '#9A8470', line: 'rgba(216,194,160,.18)', panel: '#523429', panelFg: '#E8D6B8',
     },
     info: {
-      Scope: 'Logo (Arabic + Latin wordmark, winged gazelle mark), visual identity, packaging, social media',
+      Scope: 'Bilingual logo, winged gazelle mark, packaging, social media',
       Role: 'Brand designer',
       Industry: 'Equestrian leather goods',
       Year: '2026',
@@ -76,7 +76,7 @@ window.PROJECTS = [
     slug: 'sakin',
     name: 'Sakin',
     tagline: 'More than coffee. Find your calm.',
-    category: 'Branding & Packaging',
+    category: 'Brand Identity & Packaging',
     year: 2026,
     accent: '#404b3a',
     cover: 'assets/work/sakin/03-chair-bag.webp',
@@ -87,7 +87,7 @@ window.PROJECTS = [
       bg: '#0B0C0A', fg: '#E3DDCB', muted: '#8F8B7C', line: 'rgba(227,221,203,.16)', panel: '#2F3A2E', panelFg: '#E3DDCB',
     },
     info: {
-      Deliverables: 'Logo, bilingual typography, calligraphy, colour palette, packaging, cups, bags, menus, social media',
+      Scope: 'Bilingual logo, calligraphy, packaging, menus, social media',
       Role: 'Brand designer',
       Industry: 'Specialty coffee',
       Year: '2026',
@@ -121,7 +121,7 @@ window.PROJECTS = [
       { type: 'image', src: 'assets/work/sakin/09-stories.webp' },
       { type: 'image', src: 'assets/work/sakin/10-beans.webp' },
       { type: 'image', src: 'assets/work/sakin/11-instagram.webp' },
-      { type: 'quote', text: 'More than coffee. Find your calm.' },
+      { type: 'quote', text: 'Stillness, served by the cup.' },
       { type: 'image', src: 'assets/work/sakin/12-two-cups.webp' },
       { type: 'image', src: 'assets/work/sakin/13-cups-pouches.webp' },
       { type: 'image', src: 'assets/work/sakin/14-stationery.webp' },
@@ -139,8 +139,8 @@ window.PROJECTS = [
   {
     slug: 'melh',
     name: 'Melh',
-    tagline: 'Where heritage meets today’s flavors.',
-    category: 'Restaurant Branding',
+    tagline: 'Where heritage meets today’s flavours.',
+    category: 'Brand Identity',
     year: 2025,
     accent: '#5c212b',
     cover: 'assets/work/melh/bag-set.webp',
@@ -151,10 +151,10 @@ window.PROJECTS = [
       bg: '#E6D6C8', fg: '#5C212B', muted: '#8A5A5F', line: 'rgba(92,33,43,.2)', panel: '#5C212B', panelFg: '#E6D6C8',
     },
     info: {
-      Deliverables: 'Visual identity, illustration, packaging, social media design, logo animation',
-      Role: 'Branding & animation',
-      Industry: 'Restaurant',
-      Location: 'Saudi Arabia',
+      Scope: 'Visual identity, illustration, packaging, social media, logo animation',
+      Role: 'Brand designer',
+      Industry: 'Restaurant — Saudi Arabia',
+      Year: '2025',
     },
     blocks: [
       { type: 'text', label: 'The brand', text: [
@@ -174,7 +174,7 @@ window.PROJECTS = [
       { type: 'image', src: 'assets/work/melh/storefront.webp' },
       { type: 'image', src: 'assets/work/melh/takeaway-box.webp' },
       { type: 'image', src: 'assets/work/melh/social.webp' },
-      { type: 'quote', text: 'Where Saudi tradition meets today’s flavors.' },
+      { type: 'quote', text: 'Where Saudi tradition meets today’s flavours.' },
       { type: 'image', src: 'assets/work/melh/burger-box.webp' },
       { type: 'image', src: 'assets/work/melh/menu-flat.webp' },
       { type: 'image', src: 'assets/work/melh/chair.webp' },
@@ -191,7 +191,7 @@ window.PROJECTS = [
   {
     slug: 'cyclopean',
     name: 'Cyclopean',
-    tagline: 'Relax. Unwind. Dine. — a sushi brand with a modern edge.',
+    tagline: 'A sushi brand with a modern edge — relax, unwind, dine.',
     category: 'Brand Identity',
     year: 2024,
     accent: '#D0141E',
@@ -203,7 +203,7 @@ window.PROJECTS = [
       bg: '#0D0D0D', fg: '#F2EDEC', muted: '#8E8686', line: 'rgba(242,237,236,.14)', panel: '#D0141E', panelFg: '#FFFFFF',
     },
     info: {
-      Scope: 'Logo, logo animation, colour palette, typography, packaging, business cards, signage, social media',
+      Scope: 'Logo, logo animation, packaging, stationery, signage, social media',
       Role: 'Brand designer',
       Industry: 'Sushi restaurant',
       Year: '2024',
@@ -234,6 +234,7 @@ window.PROJECTS = [
       { type: 'image', src: 'assets/work/cyclopean/11-bag.webp' },
       { type: 'image', src: 'assets/work/cyclopean/12-sign.webp' },
       { type: 'image', src: 'assets/work/cyclopean/13-window.webp' },
+      { type: 'quote', text: 'Japanese essence, modern appetite.' },
       { type: 'text', label: 'The challenge', text: [
         'The main challenge was merging traditional cultural elements with a modern design approach that resonates with the target audience and delivers a unique visual experience.',
       ] },
@@ -262,7 +263,7 @@ window.PROJECTS = [
       bg: '#F5F7F9', fg: '#1E4660', muted: '#7D93A3', line: 'rgba(30,70,96,.16)', panel: '#23506C', panelFg: '#F5F7F9',
     },
     info: {
-      Scope: 'Arabic calligraphic logo, logo animation, packaging, tags & labels, signage, digital',
+      Scope: 'Arabic calligraphic logo, logo animation, packaging, tags, digital',
       Role: 'Brand designer',
       Industry: 'Modest fashion',
       Year: '2024',
@@ -290,6 +291,9 @@ window.PROJECTS = [
       { type: 'image', src: 'assets/work/eman-hijab/coat-hanger.webp' },
       { type: 'image', src: 'assets/work/eman-hijab/fabric-in-box-mockup.webp' },
       { type: 'image', src: 'assets/work/eman-hijab/free-photorealistic-bag-mockup.webp' },
+      { type: 'text', label: 'The identity', text: [
+        'A flowing Arabic calligraphic mark in deep petrol blue carries the brand from tags and boxes to bags, stickers and screens — calm, confident and unmistakably Eman.',
+      ] },
       { type: 'image', src: 'assets/work/eman-hijab/logo-mockup-058.webp' },
       { type: 'image', src: 'assets/work/eman-hijab/mockup-3.webp' },
     ],
@@ -298,7 +302,7 @@ window.PROJECTS = [
   {
     slug: 'cozy-cup',
     name: 'Cozy Cup',
-    tagline: 'A café shop with a touch of nature.',
+    tagline: 'A neighbourhood café with a touch of nature.',
     category: 'Brand Identity',
     year: 2024,
     accent: '#496B58',
@@ -310,7 +314,7 @@ window.PROJECTS = [
       bg: '#F1E6E5', fg: '#3F5E4D', muted: '#7E8C83', line: 'rgba(63,94,77,.18)', panel: '#496B58', panelFg: '#F1E6E5',
     },
     info: {
-      Scope: 'Logo, logo animation, icon, typography, signage, cups, social media, posters',
+      Scope: 'Logo, logo animation, icon, signage, cups, social media',
       Role: 'Brand designer',
       Industry: 'Coffee shop',
       Year: '2024',
@@ -343,7 +347,7 @@ window.PROJECTS = [
   {
     slug: 'logofolio-26',
     name: 'Logotypes & Marks',
-    tagline: '20 logo redesigns created during LogoJulio 2026 — recognised among the Top 10 participants.',
+    tagline: 'Twenty logo redesigns, recognised among the Top 10 at LogoJulio 2026.',
     category: 'Logo Design',
     year: 2026,
     accent: '#111111',
@@ -358,9 +362,9 @@ window.PROJECTS = [
       bg: '#F2F2F2', fg: '#111111', muted: '#6B6B6B', line: 'rgba(17,17,17,.14)', panel: '#111111', panelFg: '#F2F2F2',
     },
     info: {
-      Project: 'LogoJulio 2026 — international logo redesign challenge',
       Scope: '20 bilingual logo redesigns',
-      Recognition: 'Top 10 participants',
+      Role: 'Logo designer',
+      Industry: 'LogoJulio 2026 — Top 10',
       Year: '2026',
     },
     blocks: [

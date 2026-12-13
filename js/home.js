@@ -2,9 +2,6 @@
 const imgs = PROJECTS.map(p => p.thumb || p.cover);
 const projectHref = slug => `project.html?p=${encodeURIComponent(slug)}`;
 const N = PROJECTS.length;
-$('#spCount').textContent = pad(N);
-const statP = $('#statProjects'); if (statP) statP.dataset.count = N;
-$('#workCount').textContent = `${pad(N)} projects`;
 $('#indexCount').textContent = pad(N);
 
 /* =============== WELCOME (first visit) ===============
