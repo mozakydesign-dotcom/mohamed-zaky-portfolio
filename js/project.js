@@ -40,7 +40,7 @@ const render = {
     </section>`,
   quote: b => `<blockquote class="cs-quote" data-lines>${esc(b.text)}</blockquote>`,
   image: b => `<div class="cs-block">${img(b.src, p.name, b.board ? 'board' : '')}${b.caption ? `<p class="cs-caption">${esc(b.caption)}</p>` : ''}</div>`,
-  video: b => `<div class="cs-block"><figure class="cs-img cs-video reveal"><video src="${esc(b.src)}" ${b.poster ? `poster="${esc(b.poster)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.name)} animation"></video></figure></div>`,
+  video: b => `<div class="cs-block"><figure class="cs-img cs-video${b.blend ? ' blend' : ''} reveal"><video src="${esc(b.src)}" ${b.poster ? `poster="${esc(b.poster)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.name)} animation"></video></figure></div>`,
   images: b => `<div class="cs-block cs-row-imgs" style="--n:${Math.min(4, (b.src || []).length)}">${(b.src || []).map(s => img(s, p.name, b.board ? 'board' : '')).join('')}</div>`,
   palette: b => `
     <section class="cs-text">

@@ -405,3 +405,4 @@ html.lenis, html.lenis body { height: auto; }
 
 .cs-cover.natural { height: auto; }
 .cs-cover.natural img { height: auto; transform: none !important; }
+.cs-video.blend video { mix-blend-mode: multiply; }
