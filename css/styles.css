@@ -402,3 +402,6 @@ html.lenis, html.lenis body { height: auto; }
 .themed .cs-cta em { color: inherit; opacity: .6; }
 .themed .pill-lg:hover { background: var(--panel-fg); color: var(--panel); }
 .themed .cs-label, .themed .cs-topline, .themed .cs-credits-head { letter-spacing: .12em; }
+
+.cs-cover.natural { height: auto; }
+.cs-cover.natural img { height: auto; transform: none !important; }

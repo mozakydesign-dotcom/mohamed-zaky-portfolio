@@ -74,7 +74,7 @@ $('#caseStudy').innerHTML = `
     <p class="cs-tagline reveal">${esc(p.tagline)}</p>
     <dl class="cs-info reveal">${infoHTML}</dl>
   </header>
-  <figure class="cs-cover"><img src="${esc(p.cover)}" alt="${esc(p.name)} cover"></figure>
+  <figure class="cs-cover${p.coverNatural ? ' natural' : ''}"><img src="${esc(p.cover)}" alt="${esc(p.name)} cover"></figure>
   <div class="cs-content">${blocksHTML}</div>
   ${creditsHTML}
   <section class="cs-cta reveal">

@@ -200,6 +200,7 @@ window.PROJECTS = [
     year: 2026,
     accent: '#111111',
     cover: 'assets/work/logofolio/00-title.webp',
+    coverNatural: true,         // show the cover at its own shape (no cropping)
     theme: {
       fonts: 'Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400',
       display: '"Bodoni Moda", serif', body: '"Inter Tight", sans-serif',
