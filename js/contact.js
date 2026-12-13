@@ -6,7 +6,7 @@
    The key is safe to keep in the website code — it only allows sending to you.
    ========================================================= */
 const CONTACT = {
-  web3formsKey: '',               // ← paste your Web3Forms access key here
+  web3formsKey: 'de53ffbb-3848-4f97-9992-1a8146ea2e8c',   // Web3Forms access key (public by design)
   fallback: 'https://www.instagram.com/mozakydesign/',
 };
 
